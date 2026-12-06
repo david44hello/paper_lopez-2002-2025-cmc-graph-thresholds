@@ -5,6 +5,8 @@ Author: Dave Goel
 ## Paper (Version 1.03)
 
 - **Manuscript (26 pages):** [`lopez_cmc_thresholds_v1.03_add58be2.pdf`](lopez_cmc_thresholds_v1.03_add58be2.pdf)
+  - Zenodo (all versions): https://doi.org/10.5281/zenodo.24909342
+  - Zenodo (Version 1.03): https://doi.org/10.5281/zenodo.24909343
 - **Single-source LaTeX:** [`tex/main.tex`](tex/main.tex) (self-contained; compiles with standard `pdflatex` + `tikz`/`pgfplots`, no external figure files)
 
 ## Summary
