@@ -1,0 +1,34 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "LopezCMC",
+  "theorem_names": [
+    "LopezCMC.Paper.hemisphere_is_cmc1_sol",
+    "LopezCMC.Paper.thm_1_1_ellipse_core",
+    "LopezCMC.Paper.thm_1_1_ellipses_nonexistence",
+    "LopezCMC.Paper.thm_1_1_poisson_core",
+    "LopezCMC.Paper.thm_1_1_poisson_nonexistence",
+    "LopezCMC.Paper.thm_1_2_positive_kernel",
+    "LopezCMC.Paper.thm_1_2_dichotomy",
+    "LopezCMC.Paper.thm_1_2_fourier_cancel",
+    "LopezCMC.Paper.lem_3_1_jacobi_eigenfuncs",
+    "LopezCMC.Paper.lem_2_1_pointwise_gradient",
+    "LopezCMC.Paper.thm_2_3_shifted_transversality",
+    "LopezCMC.Paper.thm_1_3_golden_envelope",
+    "LopezCMC.Paper.thm_1_3_golden_height_and_rmax",
+    "LopezCMC.Paper.thm_1_3_golden_existence",
+    "LopezCMC.Paper.thm_1_4_circumradius_core",
+    "LopezCMC.Paper.thm_1_4_circumradius_existence",
+    "LopezCMC.Paper.app_c_elem_circumradius_core",
+    "LopezCMC.Paper.app_c_elem_circumradius_existence",
+    "LopezCMC.Paper.lem_5_1_half_cylinder_pde",
+    "LopezCMC.Paper.sec_1_isoperimetric_chain",
+    "LopezCMC.Paper.sec_6_barbosa_lower_branch",
+    "LopezCMC.Paper.sec_7_width_necessity"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
