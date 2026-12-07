@@ -23,9 +23,13 @@ project:
     (3) Theorem 1.1(2) core (thm_1_1_poisson_core): the real-analytic (C^omega) strictly convex
     Poisson-kernel family r_alpha(theta) = 1 - alpha^{7/2} P_{1-alpha}(theta) satisfies
     0 < r_alpha <= 1 - (1/2) alpha^{9/2}, pairwise distance < 2 - alpha^{9/2}
-    (diam <= 2 - alpha^{9/2} < 2), kappa > 0, |Omega_alpha| < pi, L(Omega_alpha) < 2pi, exact
-    flux-energy cancellation at alpha^4, and exact boundary overhang
-    (D_L r_alpha)(0) = -2 alpha^{7/2}((1 - alpha)/alpha^2 - log(1/alpha));
+    (diam <= 2 - alpha^{9/2} < 2), positive curvature kappa > 0 (the paper's 1 + O(alpha^{1/2})
+    curvature rate lies outside the compared theorem), |Omega_alpha| < pi, L(Omega_alpha) < 2pi,
+    exact flux-energy cancellation at alpha^4, and boundary overhang
+    (D_L r_alpha)(0) = -2 alpha^{7/2}((1 - alpha)/alpha^2 - log(1/alpha)), where both the
+    overhang and the Dirichlet energy (1/2) int (D_L r_alpha)^2 are computed from the mean-zero
+    projection of r_alpha (since dtnOp acts as the Fourier multiplier on modes m >= 1, removing
+    the nonzero mean 1 - alpha^{7/2} as required by Green's identity);
     (4) Theorem 1.2(1) (thm_1_2_positive_kernel): for every 2pi-periodic f in C^2(R) with mean
     zero and a nonzero mode m >= 2, setting w = D_L f + mu_-(f) >= 0 gives the exact
     positive-kernel identity delta_crit(f) = (1/(4pi^2)) int int (pi - tau) sin(tau) w(theta)
@@ -41,11 +45,19 @@ project:
     and the uniform inward-slice cap height ceiling <= 1/2 - delta_2^2/2 (< 1/2); and
     (8) Lemma 5.1(1) (lem_5_1_half_cylinder_pde): explicit horizontal half-cylinder barrier PDE.
     The companion 22-declaration library (LopezCMC.Paper.Statements and comparator/) additionally
-    proves all remaining unconditional lemmas (16 of 22 declarations unconditional) plus the 6
-    bridge-conditional PDE existence/non-existence conclusions (Theorems 1.1(1)--(2), 1.2(2),
-    1.3(2), 1.4, and Appendix C) taking the cited classical elliptic PDE / Krylov-Nirenberg-Schauder
-    / Lyapunov-Schmidt / Sard-coarea / Barbosa-do Carmo bridges as explicit named Prop hypotheses
-    (excluded from RegistryChallenge.lean).
+    proves all remaining unconditional lemmas (16 of 22 declarations unconditional) plus 6
+    bridge-conditional PDE existence/non-existence declarations (Theorems 1.1(1)--(2), 1.2(2),
+    1.3(2), 1.4, and Appendix C, all excluded from RegistryChallenge.lean) taking project-specific
+    Prop hypotheses in LopezCMC/Defs/ExternalInputs.lean. In particular, the companion area bridge
+    (GoldenExistenceBridgeProp) directly assumes classical CMC-1 solvability HasClassicalCMC1(Omega)
+    from 0 < areaOmega < pi and the golden-ratio height inequality Psi(sqrt(areaOmega / pi)) < 1/2,
+    and the companion circumradius bridges (CircumradiusExistenceBridgeProp and
+    ElemCircumradiusBridgeProp) directly assume HasClassicalCMC1(Omega) from 0 < R < 0.89, the
+    corresponding segment perimeter/area inequality (L_seg or A_seg), and the uniform inward-slice
+    cap height ceiling; the classical literature results cited in the paper (Gilbarg-Trudinger
+    elliptic regularity and continuity method, Sard-coarea, Barbosa-do Carmo surface isoperimetry,
+    Krylov-Nirenberg-Schauder, Lyapunov-Schmidt) motivate those project-specific hypotheses in
+    prose but are not themselves formalized in Lean.
   authors:
   - Dave Goel
   license: Apache-2.0
@@ -123,20 +135,27 @@ sources:
     R_circ |H| < sqrt(3)/2 improved in Theorem 1.4 and Appendix C.
 status:
   scope: >-
-    Complete unconditional formalization of the ten flagship standalone theorems of the paper
+    Unconditional formalization of the ten flagship standalone theorems of the paper
     (hemisphere non-vacuity, Theorems 1.1(1)--(2) core geometry/flux/overhang, Theorem 1.2(1)
     positive-kernel identity, Lemma 3.1(1) Jacobi eigenfunctions, Theorem 1.3 golden-ratio
     envelope & coarea height/R_max certificate, Theorem 1.4 & Appendix C circumradius threshold
-    cores, and Lemma 5.1(1) half-cylinder barrier PDE) in Lean 4.35.0 with Mathlib v4.35.0. All
-    10 declarations compared via the statement-side Comparator scaffolding lean/RegistryChallenge.lean
-    (10 deliberate sorry placeholders) against lean/RegistrySolution.lean (and 16 of 22
-    declarations in LopezCMC.Paper.Statements) are proved unconditionally from Lean's three
-    standard axioms (propext, Classical.choice, Quot.sound) with zero custom Lean axioms and
-    zero sorry anywhere in lean/LopezCMC/ or lean/RegistrySolution.lean. The 6 bridge-conditional
-    PDE declarations in the companion library (taking classical Krylov-Nirenberg-Schauder,
-    Lyapunov-Schmidt, Sard-coarea, and Barbosa-do Carmo bridges as explicit named Prop
-    hypotheses) and open Conjecture 7.1 (extremal convex detachment configurations) are excluded
-    from RegistryChallenge.lean.
+    cores, and Lemma 5.1(1) half-cylinder barrier PDE) in Lean 4.35.0 with Mathlib v4.35.0. In
+    Theorem 1.1(2) (thm_1_1_poisson_core), the compared theorem establishes positive curvature
+    (kappa > 0) without formalizing the paper's 1 + O(alpha^{1/2}) curvature convergence rate,
+    which lies outside its scope, and evaluates the overhang and Dirichlet energy on the
+    mean-zero projection of r_alpha via the m >= 1 Fourier multiplier dtnOp. All 10 declarations
+    compared via the statement-side Comparator scaffolding lean/RegistryChallenge.lean (10
+    deliberate sorry placeholders) against lean/RegistrySolution.lean (and 16 of 22 declarations
+    in LopezCMC.Paper.Statements) are proved unconditionally from Lean's three standard axioms
+    (propext, Classical.choice, Quot.sound) with zero custom Lean axioms and zero sorry anywhere
+    in lean/LopezCMC/ or lean/RegistrySolution.lean. Excluded from RegistryChallenge.lean are open
+    Conjecture 7.1 (extremal convex detachment configurations) and the 6 companion declarations
+    that take project-specific Prop hypotheses in LopezCMC/Defs/ExternalInputs.lean—specifically,
+    near-disk elliptic flux-overhang / Lyapunov-Schmidt hypotheses and the companion area and
+    circumradius bridges (GoldenExistenceBridgeProp, CircumradiusExistenceBridgeProp,
+    ElemCircumradiusBridgeProp) that directly assume HasClassicalCMC1(Omega) from the
+    corresponding height or slice inequalities (distinct from the classical PDE and surface-
+    isoperimetry theorems cited in the paper to justify them).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -155,19 +174,37 @@ automation:
       text.
 fidelity:
   divergences: >-
-    All definitions match the frozen v1.03 paper text verbatim: classical CMC-1 solutions are
-    defined via partial-derivative divergence div(Dv / sqrt(1 + |Dv|^2)) = -2 on C^2(Omega) cap
-    C^0(closure Omega); polar area, perimeter, and curvature use Mathlib's intervalIntegral on
-    [0, 2pi]; real-analyticity of the Poisson-kernel family Omega_alpha is stated directly via
-    Mathlib's ContDiff R omega; the hemisphere Jacobi DtN operator D_L uses tsum over exact
-    Fourier cosine/sine modes; and R_max is given by its exact closed-form expression matching
-    Psi(R_max) = 1/2. In thm_1_3_golden_height_and_rmax, the superlevel area ODE hypothesis is
-    stated pointwise (DifferentiableAt R a t on (0, M)) rather than almost everywhere, yielding
-    a clean Mean Value Theorem proof of M <= Psi(R). Every theorem in RegistryChallenge.lean is
-    proved unconditionally with zero external Prop hypotheses and zero native_decide. In the
-    companion 22-declaration library (LopezCMC.Paper.Statements), the 6 PDE existence/non-existence
-    conclusions take the cited classical 2D elliptic PDE / isoperimetry bridges as explicit named
-    Prop hypotheses rather than custom axioms.
+    Compared definitions match the frozen v1.03 paper text, with five explicit scope/formulation
+    notes: (1) classical CMC-1 solutions are defined via partial-derivative divergence
+    div(Dv / sqrt(1 + |Dv|^2)) = -2 on C^2(Omega) cap C^0(closure Omega); polar area, perimeter,
+    and curvature use Mathlib's intervalIntegral on [0, 2pi]; real-analyticity of the
+    Poisson-kernel family Omega_alpha is stated directly via Mathlib's ContDiff R omega; and
+    R_max is given by its exact closed-form expression matching Psi(R_max) = 1/2.
+    (2) In thm_1_1_poisson_core, the compared theorem establishes strict convexity (positive
+    curvature kappa > 0) only; the paper's 1 + O(alpha^{1/2}) curvature convergence estimate lies
+    outside the compared claim.
+    (3) The operator dtnOp is defined as the Fourier multiplier summing modes m >= 1, so it acts
+    on the mean-zero part of its input (removing any constant mode; for the homogeneous hemisphere
+    Jacobi equation, the zero-boundary Jacobi field cos phi has constant nonzero normal derivative
+    at the equator, so Green's identity requires mean-zero boundary data). Accordingly, in
+    thm_1_1_poisson_core, both the boundary overhang (dtnOp (poissonRadius alpha) 0) and the
+    Dirichlet energy ((1/2) int (dtnOp (poissonRadius alpha))^2) are computed from the mean-zero
+    projection of r_alpha (removing its nonzero mean 1 - alpha^{7/2}).
+    (4) In thm_1_3_golden_height_and_rmax, the superlevel area ODE hypothesis is stated pointwise
+    (DifferentiableAt R a t on (0, M)) rather than almost everywhere, yielding a direct Mean Value
+    Theorem proof of M <= Psi(R). Every theorem in RegistryChallenge.lean is proved unconditionally
+    with zero external Prop hypotheses and zero native_decide.
+    (5) In the companion 22-declaration library (LopezCMC.Paper.Statements, excluded from
+    RegistryChallenge.lean), the 6 PDE existence/non-existence declarations take project-specific
+    named Prop hypotheses (LopezCMC/Defs/ExternalInputs.lean) rather than custom axioms: in
+    particular, the area bridge (GoldenExistenceBridgeProp) directly assumes classical CMC-1
+    solvability HasClassicalCMC1(Omega) from 0 < areaOmega < pi and Psi(sqrt(areaOmega / pi)) < 1/2,
+    and the circumradius bridges (CircumradiusExistenceBridgeProp, ElemCircumradiusBridgeProp)
+    directly assume HasClassicalCMC1(Omega) from 0 < R < 0.89, the segment perimeter/area
+    inequality (L_seg or A_seg), and the uniform inward-slice cap height ceiling; the classical
+    results cited in the paper (Gilbarg-Trudinger 2001, Barbosa-do Carmo 1978, Ripoll 2001,
+    Lopez 2002) justify these project-specific implications mathematically in prose rather than
+    being formalized inside Lean.
 review:
   status: agent-reviewed
   reviewers:
@@ -201,11 +238,11 @@ alignment:
     module: RegistryChallenge
     status: proved
     note: Unconditional proof from Lean's three standard axioms alone.
-  - source: "Theorem 1.1(2) core (real-analytic strictly convex Poisson-kernel family Omega_alpha): C^omega, 0 < r_alpha <= 1 - (1/2)alpha^{9/2}, pairwise distance < 2 - alpha^{9/2} (diam <= 2 - alpha^{9/2} < 2), kappa > 0, |Omega_alpha| < pi, L(Omega_alpha) < 2pi, exact flux-energy cancellation at alpha^4, exact (D_L r_alpha)(0) overhang"
+  - source: "Theorem 1.1(2) core (real-analytic strictly convex Poisson-kernel family Omega_alpha): C^omega, 0 < r_alpha <= 1 - (1/2)alpha^{9/2}, pairwise distance < 2 - alpha^{9/2} (diam <= 2 - alpha^{9/2} < 2), positive curvature kappa > 0 (paper's 1 + O(alpha^{1/2}) curvature rate outside scope), |Omega_alpha| < pi, L(Omega_alpha) < 2pi, exact flux-energy cancellation at alpha^4, and boundary overhang (D_L r_alpha)(0) & Dirichlet energy computed from the mean-zero projection of r_alpha"
     lean: LopezCMCRegistry.thm_1_1_poisson_core
     module: RegistryChallenge
     status: proved
-    note: Unconditional proof from Lean's three standard axioms alone.
+    note: Unconditional proof from Lean's three standard axioms alone; proves kappa > 0 (without the paper's 1 + O(alpha^{1/2}) rate) and evaluates dtnOp overhang and energy on the mean-zero projection of r_alpha.
   - source: "Theorem 1.2(1) (eq:pos-kernel, universal first-order instability of the unit disk): for every 2pi-periodic f in C^2(R) with mean zero and a nonzero mode m >= 2, mu_-(f) > 0, w = D_L f + mu_-(f) >= 0, and delta_crit(f) = (1/(4pi^2)) int int (pi - tau) sin(tau) w(theta) w(theta - tau) dtau dtheta > 0"
     lean: LopezCMCRegistry.thm_1_2_positive_kernel
     module: RegistryChallenge

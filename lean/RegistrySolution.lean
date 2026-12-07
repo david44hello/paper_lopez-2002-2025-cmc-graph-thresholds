@@ -106,7 +106,10 @@ noncomputable def fourierCos (f : ℝ → ℝ) (m : ℕ) : ℝ :=
 noncomputable def fourierSin (f : ℝ → ℝ) (m : ℕ) : ℝ :=
   (1 / Real.pi) * ∫ θ in (0 : ℝ)..(2 * Real.pi), f θ * Real.sin ((m : ℝ) * θ)
 
-/-- Hemisphere Jacobi Dirichlet-to-Neumann operator `𝒟_L`. -/
+/-- Hemisphere Jacobi Dirichlet-to-Neumann Fourier multiplier `𝒟_L` acting on the mean-zero part of
+its input (summing modes `m ≥ 1`, which removes any nonzero constant mode; Green's identity for the
+homogeneous hemisphere Jacobi equation requires mean-zero boundary data because the zero-boundary
+Jacobi field `cos φ` has constant nonzero normal derivative at the equator). -/
 noncomputable def dtnOp (f : ℝ → ℝ) (θ : ℝ) : ℝ :=
   ∑' m : ℕ,
     ((((m + 1 : ℕ) : ℝ) ^ 2 - 1) / ((m + 1 : ℕ) : ℝ)) *
@@ -131,7 +134,8 @@ noncomputable def deltaCrit (f : ℝ → ℝ) : ℝ :=
 noncomputable def posKernel (τ : ℝ) : ℝ :=
   (Real.pi - τ) * Real.sin τ
 
-/-- Radial stereographic profile `u_m(t) / m` for the `m`-th hemisphere Jacobi eigenfunction. -/
+/-- Radial stereographic profile `u_m(t)` (normalized by `u_m(1) = 1`) for the `m`-th hemisphere
+Jacobi eigenfunction. -/
 noncomputable def jacobiRadial (m : ℕ) (t : ℝ) : ℝ :=
   (1 / (m : ℝ)) * t ^ m * ((((m : ℝ) + 1) + ((m : ℝ) - 1) * t ^ 2) / (1 + t ^ 2))
 
@@ -221,7 +225,10 @@ theorem thm_1_1_ellipse_core :
     Real.sqrt ((11 : ℝ) / 8) - (3 / 2 : ℝ) < 0 := by
   exact LopezCMC.Paper.thm_1_1_ellipse_core
 
-/-- Theorem 1.1(2) core: real-analytic strictly convex Poisson-kernel family `Ω_α`. -/
+/-- Theorem 1.1(2) core: real-analytic strictly convex Poisson-kernel family `Ω_α` (establishing
+positive curvature `κ > 0`, without the paper's `1 + O(α^{1/2})` rate; the boundary overhang
+`dtnOp (poissonRadius α) 0` and Dirichlet energy `(1/2) ∫ (dtnOp (poissonRadius α))²` are computed
+from the mean-zero projection of `r_α`, removing its nonzero mean `1 - α^{7/2}`). -/
 theorem thm_1_1_poisson_core :
     ∃ α₀ > 0, ∃ C > 0, α₀ < (1 / 10 : ℝ) ∧ ∀ α : ℝ, 0 < α → α < α₀ →
       ContDiff ℝ ω (poissonRadius α) ∧
