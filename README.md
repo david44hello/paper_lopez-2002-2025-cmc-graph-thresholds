@@ -7,6 +7,7 @@
 ## Paper (Version 2.00)
 
 - **Manuscript (26 pages):** [`lopez_cmc_thresholds_v2.00_99830ad3.pdf`](lopez_cmc_thresholds_v2.00_99830ad3.pdf)
+  - Hexagon Math: https://hexagonmath.org/2612.00666 (`hexagon:2612.00666`)
   - Zenodo (all versions): https://doi.org/10.5281/zenodo.24909342
   - Zenodo (Version 2.00): https://doi.org/10.5281/zenodo.24921366
 - **Single-source LaTeX:** [`tex/main.tex`](tex/main.tex) (self-contained; compiles with standard `pdflatex` + `tikz`/`pgfplots`, no external figure files)
@@ -30,7 +31,7 @@ Problem 4.1 of Rafael López's 2025 open-problems survey (*Recent Advances in Di
 
 ## Contents
 
-- `lopez_cmc_thresholds_v2.00_99830ad3.pdf` — standalone focused paper (version 2.00, 26 pages; Zenodo https://doi.org/10.5281/zenodo.24921366, all versions https://doi.org/10.5281/zenodo.24909342).
+- `lopez_cmc_thresholds_v2.00_99830ad3.pdf` — standalone focused paper (version 2.00, 26 pages; Hexagon Math https://hexagonmath.org/2612.00666, Zenodo https://doi.org/10.5281/zenodo.24921366, all versions https://doi.org/10.5281/zenodo.24909342).
 - `tex/main.tex` — self-contained LaTeX source (version 2.00; all TikZ/pgfplots figures inlined).
 - `lean/` — Lean 4 formalization, Palomar registry challenge/solution pair (`RegistryChallenge.lean`, `RegistrySolution.lean`, `formalization.yaml`), and verification scripts.
 - `comparator/` — full 22-target `lake comparator` challenge and configuration.
