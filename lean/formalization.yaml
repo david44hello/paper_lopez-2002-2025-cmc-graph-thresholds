@@ -1,0 +1,243 @@
+version: v0.4
+project:
+  name: >-
+    Unconditional Core Theorems for López's (2002/2025) Sharp Threshold Problem for Constant
+    Mean Curvature Graphs: Positive-Kernel Instability, Near-Circular Counterexample Geometry,
+    Golden-Ratio Coarea Bound, and Slice-Adapted Circumradius Thresholds
+  description: >-
+    A complete Lean 4.35.0 formalization of the unconditional analytical, geometric, Fourier,
+    and ODE core theorems of "López's (2002/2025) Sharp Threshold Problem for Constant Mean
+    Curvature Graphs Has a Negative Answer" (Dave Goel). The standalone Mathlib-only Palomar
+    challenge (lean/RegistryChallenge.lean, statement-side Comparator scaffolding with 10
+    deliberate sorry placeholders) compares all ten flagship unconditional theorems against
+    lean/RegistrySolution.lean from Lean's three standard axioms (propext, Classical.choice,
+    Quot.sound) alone, with zero custom Lean axioms and zero sorry anywhere in lean/LopezCMC/
+    or lean/RegistrySolution.lean:
+    (1) Non-vacuity check (hemisphere_is_cmc1_sol): the upper unit hemisphere v_0(x, y) =
+    sqrt(1 - x^2 - y^2) is a classical C^2(B_1) cap C^0(closure B_1) solution of the normalized
+    CMC-1 Dirichlet problem div(Dv / sqrt(1 + |Dv|^2)) = -2;
+    (2) Theorem 1.1(1) core (thm_1_1_ellipse_core): near-circular ellipses E_eps satisfy
+    |E_eps| = pi(1 - eps^2) < pi, L(E_eps) = 2pi(1 + eps^2/4) + O(eps^4),
+    L(E_eps) - 2|E_eps| = (5/2)pi eps^2 + O(eps^4), delta_crit(cos 2 theta) = 15/8, and
+    sqrt(11/8) - 3/2 < 0;
+    (3) Theorem 1.1(2) core (thm_1_1_poisson_core): the real-analytic (C^omega) strictly convex
+    Poisson-kernel family r_alpha(theta) = 1 - alpha^{7/2} P_{1-alpha}(theta) satisfies
+    0 < r_alpha <= 1 - (1/2) alpha^{9/2}, pairwise distance < 2 - alpha^{9/2}
+    (diam <= 2 - alpha^{9/2} < 2), kappa > 0, |Omega_alpha| < pi, L(Omega_alpha) < 2pi, exact
+    flux-energy cancellation at alpha^4, and exact boundary overhang
+    (D_L r_alpha)(0) = -2 alpha^{7/2}((1 - alpha)/alpha^2 - log(1/alpha));
+    (4) Theorem 1.2(1) (thm_1_2_positive_kernel): for every 2pi-periodic f in C^2(R) with mean
+    zero and a nonzero mode m >= 2, setting w = D_L f + mu_-(f) >= 0 gives the exact
+    positive-kernel identity delta_crit(f) = (1/(4pi^2)) int int (pi - tau) sin(tau) w(theta)
+    w(theta - tau) dtau dtheta > 0;
+    (5) Lemma 3.1(1) (lem_3_1_jacobi_eigenfuncs): exact stereographic hemisphere Jacobi
+    eigenfunctions u_m(t) solving the Jacobi ODE with u_m(1) = 1 and DtN eigenvalue (m^2 - 1)/m;
+    (6) Theorem 1.3 (thm_1_3_golden_envelope and thm_1_3_golden_height_and_rmax): golden-ratio
+    lower convex envelope phi** of phi(u) = sqrt(1 - u^2)/u, coarea ODE height bound M <= Psi(R),
+    and 8-digit certified R_max in (0.85271153, 0.85271154), R_max^2 in (0.72711697, 0.72711698);
+    (7) Theorem 1.4 & Appendix C (thm_1_4_circumradius_core and app_c_elem_circumradius_core):
+    strict monotonicity and unique 8-digit roots R_crit in (0.87792173, 0.87792174) > sqrt(3)/2
+    and R_crit,elem in (0.87693602, 0.87693603) > sqrt(3)/2, exact supporting-line derivatives,
+    and the uniform inward-slice cap height ceiling <= 1/2 - delta_2^2/2 (< 1/2); and
+    (8) Lemma 5.1(1) (lem_5_1_half_cylinder_pde): explicit horizontal half-cylinder barrier PDE.
+    The companion 22-declaration library (LopezCMC.Paper.Statements and comparator/) additionally
+    proves all remaining unconditional lemmas (16 of 22 declarations unconditional) plus the 6
+    bridge-conditional PDE existence/non-existence conclusions (Theorems 1.1(1)--(2), 1.2(2),
+    1.3(2), 1.4, and Appendix C) taking the cited classical elliptic PDE / Krylov-Nirenberg-Schauder
+    / Lyapunov-Schmidt / Sard-coarea / Barbosa-do Carmo bridges as explicit named Prop hypotheses
+    (excluded from RegistryChallenge.lean).
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.DG
+  - math.AP
+  msc2020:
+  - 53A10
+  - 35J93
+  - 53C42
+  - 52A10
+sources:
+- title: >-
+    López's (2002/2025) Sharp Threshold Problem for Constant Mean Curvature Graphs Has a
+    Negative Answer
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24909342
+  type: paper
+  location: https://doi.org/10.5281/zenodo.24909342
+  relationship: formalizes
+  note: >-
+    All-versions Zenodo record (v1.03 DOI 10.5281/zenodo.24909343; source repository
+    https://github.com/david44hello/paper_lopez-2002-2025-cmc-graph-thresholds). All ten flagship
+    unconditional theorems are formalized and compared in lean/RegistryChallenge.lean.
+- title: Open problems on compact constant mean curvature surfaces with boundary
+  authors:
+  - Rafael López
+  id: arXiv:2505.01143
+  type: paper
+  location: https://arxiv.org/abs/2505.01143
+  relationship: background
+  note: >-
+    Contemp. Math. 821 (2025), 105-118. Poses Problem 4.1 on sharp area/perimeter/diameter
+    thresholds for CMC-H graphs over convex planar domains, whose negative answer and sharp
+    near-disk/convex thresholds are established in the formalized paper.
+- title: An existence theorem of constant mean curvature graphs in Euclidean space
+  authors:
+  - Rafael López
+  id: 10.1017/S0017089502030100
+  type: paper
+  location: https://doi.org/10.1017/S0017089502030100
+  relationship: background
+  note: >-
+    Glasg. Math. J. 44 (2002), no. 3, 455-461. Proves the convex area existence bound
+    |Omega| H^2 < pi/2 (Theorem 2, improved to R_max^2 pi in Theorem 1.3) and poses the sharp
+    disk-threshold question (re-posed as Problem 4.1 in López 2025).
+- title: >-
+    Some characterization, uniqueness and existence results for Euclidean graphs of constant
+    mean curvature with planar boundary
+  authors:
+  - Jaime Ripoll
+  id: 10.2140/pjm.2001.198.175
+  type: paper
+  location: https://doi.org/10.2140/pjm.2001.198.175
+  relationship: background
+  note: >-
+    Pacific J. Math. 198 (2001), no. 1, 175-196. Establishes the area bound |Omega| H^2 < pi/2
+    (Corollary 5), minimal-width existence width(Omega)|H| <= 1 (Corollary 3), and boundary
+    curvature criterion kappa >= |H| for convex CMC-H graphs.
+- title: Constant mean curvature surfaces with planar boundary
+  authors:
+  - Rafael López
+  - Sebastián Montiel
+  id: 10.1215/S0012-7094-96-08522-1
+  type: paper
+  location: https://doi.org/10.1215/S0012-7094-96-08522-1
+  relationship: background
+  note: >-
+    Duke Math. J. 85 (1996), no. 3, 583-604. Establishes the perimeter bound
+    L(Omega)|H| < sqrt(3) pi (Corollary 4), which yields the prior circumradius ceiling
+    R_circ |H| < sqrt(3)/2 improved in Theorem 1.4 and Appendix C.
+status:
+  scope: >-
+    Complete unconditional formalization of the ten flagship standalone theorems of the paper
+    (hemisphere non-vacuity, Theorems 1.1(1)--(2) core geometry/flux/overhang, Theorem 1.2(1)
+    positive-kernel identity, Lemma 3.1(1) Jacobi eigenfunctions, Theorem 1.3 golden-ratio
+    envelope & coarea height/R_max certificate, Theorem 1.4 & Appendix C circumradius threshold
+    cores, and Lemma 5.1(1) half-cylinder barrier PDE) in Lean 4.35.0 with Mathlib v4.35.0. All
+    10 declarations compared via the statement-side Comparator scaffolding lean/RegistryChallenge.lean
+    (10 deliberate sorry placeholders) against lean/RegistrySolution.lean (and 16 of 22
+    declarations in LopezCMC.Paper.Statements) are proved unconditionally from Lean's three
+    standard axioms (propext, Classical.choice, Quot.sound) with zero custom Lean axioms and
+    zero sorry anywhere in lean/LopezCMC/ or lean/RegistrySolution.lean. The 6 bridge-conditional
+    PDE declarations in the companion library (taking classical Krylov-Nirenberg-Schauder,
+    Lyapunov-Schmidt, Sard-coarea, and Barbosa-do Carmo bridges as explicit named Prop
+    hypotheses) and open Conjecture 7.1 (extremal convex detachment configurations) are excluded
+    from RegistryChallenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction, Google Gemini wrote the Lean 4 proof modules and
+      verification scripts across two parallel authoring sessions; a separate Google Gemini
+      verifier session wrote no proof code and executed independent pre-proof statement audit,
+      cold build, kernel-replay, comparator, and Palomar packaging checks, and an independent
+      Google Gemini reader session audited mathematical fidelity against the frozen v1.03 paper
+      text.
+fidelity:
+  divergences: >-
+    All definitions match the frozen v1.03 paper text verbatim: classical CMC-1 solutions are
+    defined via partial-derivative divergence div(Dv / sqrt(1 + |Dv|^2)) = -2 on C^2(Omega) cap
+    C^0(closure Omega); polar area, perimeter, and curvature use Mathlib's intervalIntegral on
+    [0, 2pi]; real-analyticity of the Poisson-kernel family Omega_alpha is stated directly via
+    Mathlib's ContDiff R omega; the hemisphere Jacobi DtN operator D_L uses tsum over exact
+    Fourier cosine/sine modes; and R_max is given by its exact closed-form expression matching
+    Psi(R_max) = 1/2. In thm_1_3_golden_height_and_rmax, the superlevel area ODE hypothesis is
+    stated pointwise (DifferentiableAt R a t on (0, M)) rather than almost everywhere, yielding
+    a clean Mean Value Theorem proof of M <= Psi(R). Every theorem in RegistryChallenge.lean is
+    proved unconditionally with zero external Prop hypotheses and zero native_decide. In the
+    companion 22-declaration library (LopezCMC.Paper.Statements), the 6 PDE existence/non-existence
+    conclusions take the cited classical 2D elliptic PDE / isoperimetry bridges as explicit named
+    Prop hypotheses rather than custom axioms.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    Pre-submission checks (distinct from Palomar's own recorded Lean, con-ron, and nanoda
+    verification): an independent verifier session executed a cold build from empty (2,890 jobs,
+    0 errors, 0 warnings, 8m 10.15s, peak RSS 3.01 GiB), standalone #print axioms (22/22
+    LopezCMC.Paper.* and 10/10 LopezCMCRegistry.* strictly propext, Classical.choice, Quot.sound),
+    full kernel_replay.sh (15 child modules + 1 declaration-free parent LopezCMC; 44,049-record
+    export accepted across all 6 pre-submission export replay invocations—leanchecker standard
+    and leanchecker-paranoid, both exercising Lean's default kernel, alongside lean4lean
+    [44,046 decls], bundled nanoda [45,959 decls], con-leche --verified [44,049 decls], and
+    con-ron --verified [44,049 decls]—plus standalone nanoda 0.4.32 checking 45,959 declarations
+    with 0 errors in 61.99s), and 3-mode lake comparator (standard, --paranoid invoking Lean
+    default/paranoid alongside lean4lean, nanoda, con-leche, and con-ron, external nanoda 0.4.32,
+    and mutated-statement negative controls) on both the 22-target companion library and the
+    10-target standalone RegistryChallenge/RegistrySolution pair. Frozen v1.03 base text: Zenodo
+    10.5281/zenodo.24909343, PDF MD5 add58be212d5041a8b8a646c17e0ed66, TeX MD5
+    b1bb7e834bcd06fa15ad06fba675f474.
+alignment:
+  namespace: LopezCMCRegistry
+  statements:
+  - source: "Non-vacuity sanity check: upper unit hemisphere v_0(x, y) = sqrt(1 - x^2 - y^2) is a classical CMC-1 Dirichlet solution on B_1"
+    lean: LopezCMCRegistry.hemisphere_is_cmc1_sol
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof from Lean's three standard axioms alone.
+  - source: "Theorem 1.1(1) core (near-circular ellipses E_eps): |E_eps| = pi(1 - eps^2) < pi, L(E_eps) = 2pi(1 + eps^2/4) + O(eps^4), L - 2|E_eps| = (5/2)pi eps^2 + O(eps^4), delta_crit(cos 2 theta) = 15/8, sqrt(11/8) - 3/2 < 0"
+    lean: LopezCMCRegistry.thm_1_1_ellipse_core
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof from Lean's three standard axioms alone.
+  - source: "Theorem 1.1(2) core (real-analytic strictly convex Poisson-kernel family Omega_alpha): C^omega, 0 < r_alpha <= 1 - (1/2)alpha^{9/2}, pairwise distance < 2 - alpha^{9/2} (diam <= 2 - alpha^{9/2} < 2), kappa > 0, |Omega_alpha| < pi, L(Omega_alpha) < 2pi, exact flux-energy cancellation at alpha^4, exact (D_L r_alpha)(0) overhang"
+    lean: LopezCMCRegistry.thm_1_1_poisson_core
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof from Lean's three standard axioms alone.
+  - source: "Theorem 1.2(1) (eq:pos-kernel, universal first-order instability of the unit disk): for every 2pi-periodic f in C^2(R) with mean zero and a nonzero mode m >= 2, mu_-(f) > 0, w = D_L f + mu_-(f) >= 0, and delta_crit(f) = (1/(4pi^2)) int int (pi - tau) sin(tau) w(theta) w(theta - tau) dtau dtheta > 0"
+    lean: LopezCMCRegistry.thm_1_2_positive_kernel
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof from Lean's three standard axioms alone.
+  - source: "Lemma 3.1(1) (eq:dtn-spec): exact stereographic hemisphere Jacobi eigenfunctions u_m(t) solving the Jacobi ODE on (0, 1) with u_m(1) = 1, u_m'(1) = (m^2 - 1)/m, and equatorial orthogonality"
+    lean: LopezCMCRegistry.lem_3_1_jacobi_eigenfuncs
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof from Lean's three standard axioms alone.
+  - source: "Theorem 1.3 (Steps 2-3): golden-ratio conjugate u_* = (sqrt(5) - 1)/2, C^1 convex lower envelope phi** <= phi on (0, 1], and strict monotonicity of p -> p phi**(2a/p)"
+    lean: LopezCMCRegistry.thm_1_3_golden_envelope
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof from Lean's three standard axioms alone.
+  - source: "Theorem 1.3 (Steps 3-4, eq:psi-height): int_0^R (phi**)^{-1} = Psi(R), coarea ODE height ceiling M <= Psi(R), strict monotonicity and uniqueness of R_max in (0.85271153, 0.85271154), R_max^2 in (0.72711697, 0.72711698)"
+    lean: LopezCMCRegistry.thm_1_3_golden_height_and_rmax
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof from Lean's three standard axioms alone.
+  - source: "Theorem 1.4 core: strict monotonicity of L_seg on [sqrt(3)/2, 0.89], unique root R_crit in (0.87792173, 0.87792174) > sqrt(3)/2, exact LsegAt derivative -2 tan(beta/2) in [-2, 0], and uniform inward-slice cap height ceiling <= 1/2 - delta_2^2/2 (< 1/2)"
+    lean: LopezCMCRegistry.thm_1_4_circumradius_core
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof from Lean's three standard axioms alone.
+  - source: "Appendix C core: strict monotonicity of A_seg on [sqrt(3)/2, 0.89], unique root R_crit,elem in (0.87693602, 0.87693603) > sqrt(3)/2, and exact AsegAt derivative -2 sqrt(s^2 - x_p^2) in [-2s, 0]"
+    lean: LopezCMCRegistry.app_c_elem_circumradius_core
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof from Lean's three standard axioms alone.
+  - source: "Lemma 5.1(1): explicit horizontal half-cylinder barrier cap psi(x) = sqrt(1/4 - (x - x_0)^2) - sqrt(1/4 - x_0^2) with exact boundary slope and 1D CMC-1 PDE (psi' / sqrt(1 + (psi')^2))' = -2"
+    lean: LopezCMCRegistry.lem_5_1_half_cylinder_pde
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof from Lean's three standard axioms alone.

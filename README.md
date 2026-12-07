@@ -1,23 +1,31 @@
-# López's (2002/2025) Sharp Threshold Problem for Constant Mean Curvature Graphs Has a Negative Answer
+# López's (2002/2025) Sharp Threshold Problem for Constant Mean Curvature Graphs Has a Negative Answer (Lean 4 Formalization)
 
 Author: Dave Goel
 
-## Paper (Version 1.03)
+This branch (`palomar/v2.01`) is the pure Apache-2.0 Lean 4 formalization and comparator snapshot for Palomar Registry submission (the full repository including the paper PDF and LaTeX source lives on `main` and at the link below).
 
-- **Manuscript (26 pages):** [`lopez_cmc_thresholds_v1.03_add58be2.pdf`](lopez_cmc_thresholds_v1.03_add58be2.pdf)
+## Paper
+
+- **Article:** *López's (2002/2025) Sharp Threshold Problem for Constant Mean Curvature Graphs Has a Negative Answer* (base edition `v1.03`)
   - Zenodo (all versions): https://doi.org/10.5281/zenodo.24909342
   - Zenodo (Version 1.03): https://doi.org/10.5281/zenodo.24909343
-- **Single-source LaTeX:** [`tex/main.tex`](tex/main.tex) (self-contained; compiles with standard `pdflatex` + `tikz`/`pgfplots`, no external figure files)
 
-## Summary
+## What is in this repository
 
-Problem 4.1 of Rafael López's 2025 open-problems survey (*Recent Advances in Differential Geometry and Related Areas*, Contemp. Math. **821**, Amer. Math. Soc., 2025; https://arxiv.org/abs/2505.01143), growing out of Ripoll (2001) and López (2002), asks whether the classical zero-boundary Dirichlet problem for graphs of constant mean curvature $H \neq 0$ over a bounded convex planar domain $\Omega \subset \mathbb{R}^2$ always admits a solution under each of the sharp round-disk thresholds on area ($|\Omega|H^2 < \pi$), perimeter ($L(\Omega)|H| < 2\pi$), or diameter ($\operatorname{diam}(\Omega)|H| < 2$).
+- [lean/](lean/) — Lean 4 (`v4.35.0`, Mathlib `v4.35.0`, `module` mode) formalization of all 22 mapped mathematical claims in the paper, with zero custom Lean axioms, zero `native_decide`, and zero proof holes in `lean/LopezCMC/` or `lean/RegistrySolution.lean` (`lean/RegistryChallenge.lean` serves solely as statement-side Comparator scaffolding containing 10 deliberate `sorry` placeholders for the compared targets):
+  - **Palomar Registry 10-target unconditional challenge ([lean/RegistryChallenge.lean](lean/RegistryChallenge.lean), `373` lines / `18.6` KiB, vs [lean/RegistrySolution.lean](lean/RegistrySolution.lean), [lean/comparator.json](lean/comparator.json)):** compares ten unconditional flagship declarations (`C01, C02, C04, C06, C09, C12, C13, C15, C17, C19`) from Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) alone with zero external mathematical hypotheses:
+    - Non-vacuity check (`hemisphere_is_cmc1_sol`), Theorem 1.1(1) ellipse core (`thm_1_1_ellipse_core`), Theorem 1.1(2) real-analytic strictly convex Poisson-kernel family core (`thm_1_1_poisson_core`), Theorem 1.2(1) exact positive-kernel identity (`thm_1_2_positive_kernel`), Lemma 3.1(1) Jacobi eigenfunctions (`lem_3_1_jacobi_eigenfuncs`), Theorem 1.3 golden-ratio lower convex envelope (`thm_1_3_golden_envelope`) and coarea height ceiling + 8-digit certified `R_max` (`thm_1_3_golden_height_and_rmax`), Theorem 1.4 (`thm_1_4_circumradius_core`) and Appendix C (`app_c_elem_circumradius_core`) slice-adapted circumradius threshold cores surpassing `sqrt(3)/2`, and Lemma 5.1(1) half-cylinder PDE (`lem_5_1_half_cylinder_pde`).
+  - **Companion 22-target full library (`lean/LopezCMC/Paper/Statements.lean` and [comparator/](comparator/)):** proves **16 of 22 mapped declarations** unconditionally (the ten targets above plus `thm_1_2_fourier_cancel`, `lem_2_1_pointwise_gradient`, `thm_2_3_shifted_transversality`, `sec_1_isoperimetric_chain`, `sec_6_barbosa_lower_branch`, `sec_7_width_necessity`) plus **6 of 22 mapped declarations** (`thm_1_1_ellipses_nonexistence`, `thm_1_1_poisson_nonexistence`, `thm_1_2_dichotomy`, `thm_1_3_golden_existence`, `thm_1_4_circumradius_existence`, `app_c_elem_circumradius_existence`) proved given the paper's cited classical 2D elliptic PDE / Krylov--Nirenberg--Schauder / Lyapunov--Schmidt / Sard--coarea / Barbosa--do Carmo bridges as explicit named `Prop` hypotheses (`LopezCMC/Defs/ExternalInputs.lean`, excluded from `RegistryChallenge.lean`). Unmapped open problem: Conjecture 7.1 (`NC01`).
+  - Includes the reading guide ([lean/WHAT_TO_READ.md](lean/WHAT_TO_READ.md)), claim map ([lean/CLAIM_MAP.tsv](lean/CLAIM_MAP.tsv)), audit notes ([lean/AUDIT_NOTES.md](lean/AUDIT_NOTES.md)), kernel axiom report ([lean/AUDIT.md](lean/AUDIT.md)), metadata ([lean/formalization.yaml](lean/formalization.yaml)), and verification script ([lean/scripts/check.sh](lean/scripts/check.sh)).
+- [comparator/](comparator/) — companion 22-target `lake comparator` challenge ([comparator/Challenge.lean](comparator/Challenge.lean)) and configuration ([comparator/comparator.json](comparator/comparator.json)) comparing all 22 declarations against `lean/`. See [comparator/README.md](comparator/README.md).
 
-- **Complete negative resolution of all three parts of Problem 4.1:** Explicit real-analytic strictly convex domains satisfy all three strict round-disk bounds simultaneously yet admit no classical solution, and even near-circular ellipses of area strictly below $\pi/H^2$ refute the area threshold.
-- **Sharp first-order near-disk solvability dichotomy:** An exact positive-kernel identity proves that every smooth non-circular first-order deformation of the unit disk immediately loses classical solvability at fixed area.
-- **Self-contained elementary non-existence method:** Uses shifted-origin radial-graph projection and classical elliptic regularity alone, with no geometric measure theory.
-- **New positive existence bounds:** A golden-ratio coarea height bound raises the guaranteed convex-domain area existence threshold by $45.4\%$, from $\pi/2$ to $0.72711697\ldots\,\pi$, and a slice-adapted barrier certifies existence whenever the circumradius satisfies $R_{\mathrm{circ}}(\Omega)|H| < 0.87792173\ldots$, surpassing the classical $\sqrt{3}/2 \approx 0.866025$ limit imposed by the half-cylinder height ceiling $1/(2|H|)$.
+## Reproduction
+
+```bash
+cd lean
+./scripts/check.sh
+```
 
 ## License
 
-Copyright (C) Dave Goel 2026--now. All rights reserved.
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.

@@ -1,0 +1,22 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "LopezCMCRegistry.hemisphere_is_cmc1_sol",
+    "LopezCMCRegistry.thm_1_1_ellipse_core",
+    "LopezCMCRegistry.thm_1_1_poisson_core",
+    "LopezCMCRegistry.thm_1_2_positive_kernel",
+    "LopezCMCRegistry.lem_3_1_jacobi_eigenfuncs",
+    "LopezCMCRegistry.thm_1_3_golden_envelope",
+    "LopezCMCRegistry.thm_1_3_golden_height_and_rmax",
+    "LopezCMCRegistry.thm_1_4_circumradius_core",
+    "LopezCMCRegistry.app_c_elem_circumradius_core",
+    "LopezCMCRegistry.lem_5_1_half_cylinder_pde"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
