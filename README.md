@@ -1,15 +1,14 @@
 # López's (2002/2025) Sharp Threshold Problem for Constant Mean Curvature Graphs Has a Negative Answer
 
 **Author:** Dave Goel  
-**Version:** 2.00 (December 7, 2026; 26 pages; first version December 6, 2026)  
+**Version:** 2.02 (December 7, 2026; 26 pages; first version December 6, 2026)  
 **Lean 4 formalization & Palomar registration:** `v2.00` (December 7, 2026; `PALOMAR-2026-12-07-000023` v1)
 
-## Paper (Version 2.00)
+## Paper (Version 2.02)
 
-- **Manuscript (26 pages):** [`lopez_cmc_thresholds_v2.00_99830ad3.pdf`](lopez_cmc_thresholds_v2.00_99830ad3.pdf)
+- **Manuscript (26 pages):** [`lopez_cmc_thresholds_v2.02_e54c58fc.pdf`](lopez_cmc_thresholds_v2.02_e54c58fc.pdf)
   - Hexagon Math: https://hexagonmath.org/2612.00666 (`hexagon:2612.00666`)
   - Zenodo (all versions): https://doi.org/10.5281/zenodo.24909342
-  - Zenodo (Version 2.00): https://doi.org/10.5281/zenodo.24921366
 - **Single-source LaTeX:** [`tex/main.tex`](tex/main.tex) (self-contained; compiles with standard `pdflatex` + `tikz`/`pgfplots`, no external figure files)
 
 ## Summary
@@ -31,13 +30,13 @@ Problem 4.1 of Rafael López's 2025 open-problems survey (*Recent Advances in Di
 
 ## Contents
 
-- `lopez_cmc_thresholds_v2.00_99830ad3.pdf` — standalone focused paper (version 2.00, 26 pages; Hexagon Math https://hexagonmath.org/2612.00666, Zenodo https://doi.org/10.5281/zenodo.24921366, all versions https://doi.org/10.5281/zenodo.24909342).
-- `tex/main.tex` — self-contained LaTeX source (version 2.00; all TikZ/pgfplots figures inlined).
+- `lopez_cmc_thresholds_v2.02_e54c58fc.pdf` — standalone focused paper (version 2.02, 26 pages; Hexagon Math https://hexagonmath.org/2612.00666, Zenodo all versions https://doi.org/10.5281/zenodo.24909342).
+- `tex/main.tex` — self-contained LaTeX source (version 2.02; all TikZ/pgfplots figures inlined).
 - `lean/` — Lean 4 formalization, Palomar registry challenge/solution pair (`RegistryChallenge.lean`, `RegistrySolution.lean`, `formalization.yaml`), and verification scripts.
 - `comparator/` — full 22-target `lake comparator` challenge and configuration.
 - `LICENSE` and `NOTICE` — Apache License 2.0 (applies to repository code, Lean 4 formalization, and comparator infrastructure).
 
 ## Rights
 
-- **Paper PDF and LaTeX source (`lopez_cmc_thresholds_v2.00_99830ad3.pdf`, `tex/main.tex`):** All rights reserved.
+- **Paper PDF and LaTeX source (`lopez_cmc_thresholds_v2.02_e54c58fc.pdf`, `tex/main.tex`):** All rights reserved.
 - **Lean 4 formalization, comparator, and repository code (`lean/`, `comparator/`):** Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE).

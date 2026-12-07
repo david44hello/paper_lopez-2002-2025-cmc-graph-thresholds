@@ -44,7 +44,7 @@
 \maketitle
 
 \begin{abstract}
-Let $\Omega \subset \R^2$ be a bounded convex domain and fix $H \in \R \setminus \{0\}$. Problem~4.1 of Rafael L\'opez's 2025 open-problems survey (growing out of Ripoll (2001) and L\'opez (2002)) asks whether the classical zero-boundary Dirichlet problem for graphs of constant mean curvature~$H$ always admits a solution under each of the sharp round-disk thresholds on area ($|\Omega|H^2 < \pi$), perimeter ($L(\Omega)|H| < 2\pi$), or diameter ($\diam(\Omega)|H| < 2$). We resolve Problem~4.1 completely in the negative. Explicit real-analytic strictly convex domains satisfy all three strict disk bounds simultaneously yet admit no classical solution, and even near-circular ellipses of area strictly below $\pi/H^2$ refute the area threshold. More generally, we establish a sharp first-order solvability dichotomy around the unit disk via an exact positive-kernel identity, proving that every smooth non-circular first-order deformation of the unit disk immediately loses classical solvability at fixed area. Our non-existence proof uses shifted-origin radial-graph projection and classical elliptic regularity alone, with no geometric measure theory. On the positive side, a golden-ratio coarea height bound raises the guaranteed convex-domain area existence threshold by $45.4\%$, from $\pi/2$ to $0.72711697\ldots\,\pi$, and a slice-adapted barrier certifies existence whenever the circumradius satisfies $R_{\mathrm{circ}}(\Omega)|H| < 0.87792173\ldots$, surpassing the prior $\sqrt{3}/2 \approx 0.866025$ bound imposed by the classical half-cylinder height ceiling $1/(2|H|)$. The main analytical and geometric core theorems are verified in Lean.\footnote{The unit-hemisphere check, the analytical and geometric cores of Theorems~1.1(1)--1.1(2), Theorem~1.2(1), Lemma~3.1(1), Theorem~1.3's golden-ratio envelope, coarea height bound, and $R_{\max}$ certificate, the circumradius threshold cores of Theorem~1.4 and Appendix~C, and Lemma~5.1(1) are proved in Lean~4 from Lean's three standard axioms alone, checked with lake comparator using nanoda 0.4.32, and registered on Palomar (\url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-07-000023&version=1}); the classical CMC-1 existence and non-existence conclusions of Theorems~1.1, 1.2(2), 1.3(2), 1.4, and Appendix~C are verified in the companion library given explicit project-specific elliptic PDE and surface-isoperimetry solvability bridge hypotheses, with Lean source at \url{https://github.com/david44hello/paper_lopez-2002-2025-cmc-graph-thresholds/tree/v2.00/lean}}
+Let $\Omega \subset \R^2$ be a bounded convex domain and fix $H \in \R \setminus \{0\}$. Problem~4.1 of Rafael L\'opez's 2025 open-problems survey (growing out of Ripoll (2001) and L\'opez (2002)) asks whether the classical zero-boundary Dirichlet problem for graphs of constant mean curvature~$H$ always admits a solution under each of the sharp round-disk thresholds on area ($|\Omega|H^2 < \pi$), perimeter ($L(\Omega)|H| < 2\pi$), or diameter ($\diam(\Omega)|H| < 2$). We resolve Problem~4.1 completely in the negative. Explicit real-analytic strictly convex domains satisfy all three strict disk bounds simultaneously yet admit no classical solution, and even near-circular ellipses of area strictly below $\pi/H^2$ refute the area threshold. More generally, we establish a sharp first-order solvability dichotomy around the unit disk via an exact positive-kernel identity, proving that every smooth non-circular first-order deformation of the unit disk immediately loses classical solvability at fixed area. Our non-existence proof uses shifted-origin radial-graph projection and classical elliptic regularity alone, with no geometric measure theory. On the positive side, a golden-ratio coarea height bound raises the guaranteed convex-domain area existence threshold by $45.4\%$, from $\pi/2$ to $0.72711697\ldots\,\pi$, and a slice-adapted barrier certifies existence whenever the circumradius satisfies $R_{\mathrm{circ}}(\Omega)|H| < 0.87792173\ldots$, surpassing the prior $\sqrt{3}/2 \approx 0.866025$ bound imposed by the classical half-cylinder height ceiling $1/(2|H|)$. The main analytical and geometric core theorems are verified in Lean.\footnote{The unit-hemisphere check, the analytical and geometric cores of Theorems~1.1(1)--1.1(2), Theorem~1.2(1), Lemma~3.1(1), Theorem~1.3's golden-ratio envelope, coarea height bound, and $R_{\max}$ certificate, the circumradius threshold cores of Theorem~1.4 and Appendix~C, and Lemma~5.1(1) are proved in Lean~4 from Lean's three standard axioms alone, checked with lake comparator using nanoda 0.4.32, and registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-07-000023&version=1} while the classical CMC-1 existence and non-existence conclusions of Theorems~1.1, 1.2(2), 1.3(2), 1.4, and Appendix~C are verified in the companion library given explicit project-specific elliptic PDE and surface-isoperimetry solvability bridge hypotheses, with Lean source at \url{https://github.com/david44hello/paper_lopez-2002-2025-cmc-graph-thresholds/tree/v2.00/lean}}
 \end{abstract}
 
 \noindent\textbf{MSC 2020:} 35J93, 53A10, 35B35, 35B45.\\
@@ -64,8 +64,8 @@ Consider a soap film spanning a flat convex wire loop $\partial\Omega \subset \R
     font=\small,
     prior/.style={fill=green!16!teal!12, draw=green!45!black, line width=0.8pt},
     newres/.style={fill=teal!55!green!68, draw=green!20!black, line width=1.2pt, postaction={pattern=north east lines, pattern color=green!15!black!55}},
-    openbar/.style={fill=gray!8, draw=gray!65, dashed, line width=0.75pt},
-    disproved/.style={fill=red!65!black!78, draw=red!45!black, line width=1.05pt},
+    openbar/.style={fill=white, draw=gray!65, dashed, line width=0.75pt},
+    disproved/.style={fill=red!65!black!82, draw=red!45!black, line width=1.05pt},
     imposs/.style={fill=red!10, draw=red!50!black, line width=0.75pt}
 ]
 
@@ -101,7 +101,7 @@ Consider a soap film spanning a flat convex wire loop $\partial\Omega \subset \R
   \filldraw[prior] (0.0, 0.18) rectangle (8.66, 0.90);
   \filldraw[openbar] (8.66, 0.18) rectangle (10.00, 0.90);
   \filldraw[imposs] (10.00, 0.18) rectangle (11.55, 0.90);
-  \node[font=\footnotesize, text=green!30!black] at (4.33, 0.54) {Proved $< \sqrt{3}/2 \approx 0.8660$ (L\'opez--Montiel / $M = \tfrac{1}{2}$ cap)};
+  \node[font=\footnotesize, text=green!30!black] at (4.33, 0.54) {Proved $< \sqrt{3}/2 \approx 0.8660$ (L\'opez--Montiel / $M = \tfrac{1}{2|H|}$ cap)};
   \node[font=\footnotesize\bfseries, text=gray!70!black] at (9.33, 0.54) {?};
   \node[font=\footnotesize, text=red!65!black] at (10.775, 0.54) {Disks fail};
 
@@ -121,9 +121,10 @@ Consider a soap film spanning a flat convex wire loop $\partial\Omega \subset \R
   \filldraw[disproved] (9.60, 3.24) rectangle (10.00, 3.96);
   \filldraw[imposs] (10.00, 3.24) rectangle (11.55, 3.96);
   \node[font=\footnotesize, text=green!30!black] at (2.50, 3.60) {Prior $< 0.500$};
-  \node[font=\scriptsize\bfseries, text=green!15!black, align=center, fill=white, fill opacity=0.88, text opacity=1, inner sep=1.6pt, rounded corners=1.2pt]
-    at (6.135, 3.60) {+45.4\% NEW\\[-1pt]$0.7271$};
-  \node[font=\footnotesize, text=gray!70!black] at (8.44, 3.60) {?\; $c^*_{\mathrm{area}}/\pi$ open};
+  \draw[->, thick, green!25!black] (6.135, 4.46) -- (6.135, 4.02);
+  \node[anchor=south, font=\footnotesize\bfseries, text=green!25!black, align=center] at (5.88, 4.48)
+    {+45.4\% NEW ($0.7271$)\\[-1pt]\normalfont Theorem~1.3};
+  \node[font=\scriptsize, text=gray!70!black] at (8.44, 3.60) {?\; $c^*_{\mathrm{area}}/\pi$ open};
   \filldraw[fill=white, draw=red!40!black, line width=0.8pt] (9.80, 3.60) circle (2.8pt);
   \node[font=\footnotesize, text=red!65!black] at (10.775, 3.60) {Disks fail};
 
@@ -172,7 +173,7 @@ Consider a soap film spanning a flat convex wire loop $\partial\Omega \subset \R
   \node[anchor=north, font=\footnotesize] at (2.5, -0.22) {$0.25$};
   \node[anchor=north, font=\footnotesize] at (5.0, -0.22) {$0.50$};
   \node[anchor=north, font=\footnotesize\bfseries, text=green!25!black] at (7.271, -0.22) {$0.727$};
-  \node[anchor=north east, font=\footnotesize] at (8.63, -0.22) {$0.866$};
+  \node[anchor=north east, font=\footnotesize] at (8.60, -0.22) {$0.866$};
   \node[anchor=north, font=\footnotesize\bfseries] at (10.0, -0.22) {$1.0$};
 
   \draw[->, thick, green!30!black] (7.55, -1.05) -- (8.72, -1.05) -- (8.72, 0.14);
@@ -190,8 +191,8 @@ Consider a soap film spanning a flat convex wire loop $\partial\Omega \subset \R
 \end{scope}
 
 \end{tikzpicture}}
-\caption{\textbf{Before and after for L\'opez's Problem~4.1 and convex-domain CMC existence thresholds.} \textbf{(A)~BEFORE:} Prior curvature-free existence bounds (1996--2002) stopped short of the unit-disk hemisphere limit~$1$ across all four geometric quantities, leaving Problem~4.1 open (above~$1$, universal existence already fails on disks $B_R$, though thin strips still admit solutions). \textbf{(B)~AFTER:} This paper disproves all three parts of Problem~4.1 (and the companion circumradius limit $< 1$) simultaneously via explicit real-analytic strictly convex domains $\Omega_\alpha$ strictly below the disk limit (Theorem~\ref{thm:refutation}; the width of the red ``Disproved $< 1$'' strip is schematic for asymptotic small $\alpha > 0$), raises the guaranteed area threshold by $45.4\%$ from $0.500\,\pi$ to $0.72711697\ldots\,\pi$ (Theorem~\ref{thm:golden}), and pushes circumradius existence to $0.87792173\ldots > \sqrt{3}/2$, strictly past the classical $M = 1/(2|H|)$ height ceiling (Theorem~\ref{thm:circumradius}).}
-\label{fig:tldr}
+\caption{\textbf{Before and after for L\'opez's Problem~4.1 and convex-domain CMC existence thresholds.} \textbf{(A)~BEFORE:} Prior curvature-free existence bounds (1996--2002) stopped short of the unit-disk hemisphere limit~$1$ across all four geometric quantities, leaving Problem~4.1 open (above~$1$, universal existence already fails on disks $B_R$, though thin strips still admit solutions). \textbf{(B)~AFTER:} This paper disproves all three parts of Problem~4.1 (and the companion circumradius limit $< 1$) simultaneously via explicit real-analytic strictly convex domains $\Omega_\alpha$ strictly below the disk limit (Theorem~\ref{thm:refutation}; the width of the red ``Disproved $< 1$'' strip is schematic for asymptotic small $\alpha > 0$), raises the guaranteed area threshold by $45.4\%$ from $0.500\,\pi$ to $0.72711697\ldots\,\pi$ (Theorem~\ref{thm:golden}), and pushes circumradius existence to $0.87792173\ldots > \sqrt{3}/2$, strictly past the classical $M = 1/(2|H|)$ height ceiling (Theorem~\ref{thm:circumradius}). In each row, $c^*$ denotes the sharp convex-domain existence threshold (with $c^*_{\mathrm{area}}$ for normalized area $|\Omega|H^2$; Section~\ref{sec:discussion}), whose exact value in the white open gap remains unknown.}
+\label{fig:before-after}
 \end{figure}
 
 Rescaling to $|H|\Omega$ via $v(x) := -H\,u(x/|H|)$ (and writing $\Omega$ again for $|H|\Omega$) transforms~\eqref{eq:cmc} equivalently into the normalized positive-dome ($|H| = 1$) problem
@@ -230,24 +231,23 @@ so Giusti's interior Cheeger condition~\cite{Giusti1978} holds strictly througho
 \footnotesize
 \renewcommand{\arraystretch}{1.20}
 \setlength{\tabcolsep}{3.5pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}llll@{}}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}llll@{}}
 \toprule
 \textbf{Quantity} & \textbf{Prior proved (1996--2002)} & \textbf{Disk limit} & \textbf{This paper (Theorems~\ref{thm:refutation}--\ref{thm:circumradius})} \\
 \midrule
 Area $|\Omega|H^2$ & $< \frac{\pi}{2} = 0.500\,\pi$~\cite{Ripoll2001,Lopez2002} & $< \pi$ (4.1(1)) & \textbf{Disproved} ($E_\varepsilon, \Omega_\alpha$); proved $< 0.72711697\ldots\,\pi$ ($+45.4\%$) \\
 Perimeter $L|H|$ & $< \sqrt{3}\,\pi \approx 1.732\,\pi$~\cite{LopezMontiel1996} & $< 2\pi$ (4.1(2)) & \textbf{Disproved} ($\Omega_\alpha$); prior $\sqrt{3}\,\pi$ unchanged \\
 Diameter $\diam|H|$ & $< \sqrt{3} \approx 1.732$ (\cite{LopezMontiel1996}+Cauchy) & $< 2$ (4.1(3)) & \textbf{Disproved} ($\Omega_\alpha$); prior $\sqrt{3}$ unchanged \\
-Circumradius $R_{\mathrm{circ}}|H|$ & $< \frac{\sqrt{3}}{2} \approx 0.8660$ (\cite{LopezMontiel1996} / $M=\frac{1}{2}$ cap) & $< 1$ (companion) & \textbf{Disproved} ($\Omega_\alpha$); proved $< 0.87792173\ldots$ (past $M = \frac{1}{2}$) \\
+Circumradius $R_{\mathrm{circ}}|H|$ & $< \frac{\sqrt{3}}{2} \approx 0.8660$ (\cite{LopezMontiel1996} / $M=\frac{1}{2|H|}$ cap) & $< 1$ (companion) & \textbf{Disproved} ($\Omega_\alpha$); proved $< 0.87792173\ldots$ (past $M = \frac{1}{2|H|}$) \\
 \bottomrule
 \end{tabular}}
-\caption{Before-and-after summary of curvature-free existence thresholds for~\eqref{eq:cmc} on bounded convex domains $\Omega \subset \R^2$. All three parts of L\'opez's Problem~4.1---together with the stronger companion circumradius disk limit $< 1$---are refuted simultaneously by real-analytic strictly convex domains $\Omega_\alpha$, while the guaranteed area threshold increases by $+45.4\%$ and the circumradius threshold breaks strictly past the classical $M = \frac{1}{2|H|}$ height ceiling.}
+\caption{Summary of prior and new curvature-free existence thresholds for~\eqref{eq:cmc} on bounded convex domains $\Omega \subset \R^2$. All three parts of L\'opez's Problem~4.1---together with the stronger companion circumradius disk limit $< 1$---are refuted simultaneously by real-analytic strictly convex domains $\Omega_\alpha$, while the guaranteed area threshold increases by $+45.4\%$ and the circumradius threshold breaks strictly past the classical $M = \frac{1}{2|H|}$ height ceiling.}
 \label{tab:before-after}
 \end{table}
 
 \subsection{Main results}
 
-We resolve Problem~4.1 completely in the negative. Beyond refuting all three sharp disk thresholds, we uncover the structural instability mechanism behind this failure and push guaranteed positive convex-domain existence past the classical thresholds (Figure~\ref{fig:tldr} and Table~\ref{tab:before-after}). Every theorem in this paper is proved by pure theory with no computer assistance and no geometric measure theory (relying only on classical elliptic regularity~\cite{GilbargTrudinger2001} and, for the leading circumradius constant in Theorem~\ref{thm:circumradius}, the Barbosa--do Carmo surface isoperimetric inequality~\cite{BarbosaDoCarmo1978}, with an elementary variant avoiding it).
+We resolve Problem~4.1 completely in the negative. Beyond refuting all three sharp disk thresholds, we uncover the structural instability mechanism behind this failure and push guaranteed positive convex-domain existence past the classical thresholds (Figure~\ref{fig:before-after} and Table~\ref{tab:before-after}). Every theorem in this paper is proved by pure theory with no computer assistance and no geometric measure theory (relying only on classical elliptic regularity~\cite{GilbargTrudinger2001} and, for the leading circumradius constant in Theorem~\ref{thm:circumradius}, the Barbosa--do Carmo surface isoperimetric inequality~\cite{BarbosaDoCarmo1978}, with an elementary variant avoiding it).
 
 \begin{theorem}[Complete unconditional refutation of L\'opez's Problem~4.1]\label{thm:refutation}
 For every $H \neq 0$, all three scale-invariant parts \textup{(1)}~$|\Omega|H^2 < \pi$, \textup{(2)}~$L(\Omega)|H| < 2\pi$, and \textup{(3)}~$\diam(\Omega)|H| < 2$ of L\'opez's Problem~4.1 have a negative answer, even for real-analytic strictly convex domains. Specifically, normalizing $H = 1$:
@@ -347,11 +347,11 @@ Replacing the Barbosa--do Carmo perimeter step in Case~1 of Theorem~\ref{thm:cir
 
 \subsection{Structure of the paper}
 
-Technical verifications are placed in Appendices~\ref{app:kns}--\ref{app:elem-circ}. Section~\ref{sec:conv} proves unconditional zero-GMT $C^{2,\gamma}$ convergence of near-disk CMC-$1$ graphs to the hemisphere via shifted-origin radial-graph projection (with the flattened-boundary Krylov--Nirenberg--Schauder patching detailed in Appendix~\ref{app:kns}). Section~\ref{sec:refutation} develops the hemisphere Jacobi Dirichlet-to-Neumann analysis and proves Theorem~\ref{thm:refutation} (with the $W^{2,4}$ nonlinear absorption and auxiliary $C^\infty$/trigonometric-polynomial counterexamples in Appendix~\ref{app:w24}). Section~\ref{sec:dichotomy} establishes the positive-kernel identity~\eqref{eq:pos-kernel} and proves Theorem~\ref{thm:dichotomy}. Section~\ref{sec:golden} proves the golden-ratio coarea height bound and Theorem~\ref{thm:golden}. Section~\ref{sec:circumradius} proves Theorem~\ref{thm:circumradius} (with the surface-isoperimetry-free area variant in Appendix~\ref{app:elem-circ}). Section~\ref{sec:discussion} summarizes the exact proved bounds on all five sharp convex-domain threshold infima and formulates a natural open conjecture on extremal configurations.
+Technical verifications are placed in Appendices~\ref{app:kns}--\ref{app:elem-circ}. Section~\ref{sec:conv} proves unconditional elementary $C^{2,\gamma}$ convergence of near-disk CMC-$1$ graphs to the hemisphere via shifted-origin radial-graph projection (with the flattened-boundary Krylov--Nirenberg--Schauder patching detailed in Appendix~\ref{app:kns}). Section~\ref{sec:refutation} develops the hemisphere Jacobi Dirichlet-to-Neumann analysis and proves Theorem~\ref{thm:refutation} (with the $W^{2,4}$ nonlinear absorption and auxiliary $C^\infty$/trigonometric-polynomial counterexamples in Appendix~\ref{app:w24}). Section~\ref{sec:dichotomy} establishes the positive-kernel identity~\eqref{eq:pos-kernel} and proves Theorem~\ref{thm:dichotomy}. Section~\ref{sec:golden} proves the golden-ratio coarea height bound and Theorem~\ref{thm:golden}. Section~\ref{sec:circumradius} proves Theorem~\ref{thm:circumradius} (with the surface-isoperimetry-free area variant in Appendix~\ref{app:elem-circ}). Section~\ref{sec:discussion} summarizes the exact proved bounds on all five sharp convex-domain threshold infima and formulates a natural open conjecture on extremal configurations.
 
 \section{Shifted-Origin Radial Projection and Unconditional Convergence to the Hemisphere}\label{sec:conv}
 
-Throughout Sections~\ref{sec:conv}--\ref{sec:dichotomy}, we work in the normalized $H = 1$ formulation~\eqref{eq:cmc-norm} for classical solutions $v \in C^2(\Omega) \cap C^0(\overline{\Omega})$. By standard interior elliptic regularity for the real-analytic mean curvature equation, $v \in C^\infty(\Omega)$, and by the strong maximum principle $v > 0$ in $\Omega$. We denote the graph by $\Sigma := \{(x, v(x)) : x \in \Omega\}$ and its upward unit normal by
+Throughout Sections~\ref{sec:conv}--\ref{sec:dichotomy}, we work in the normalized $|H| = 1$ positive-dome formulation~\eqref{eq:cmc-norm} for classical solutions $v \in C^2(\Omega) \cap C^0(\overline{\Omega})$. By standard interior elliptic regularity for the real-analytic mean curvature equation, $v \in C^\infty(\Omega)$, and by the strong maximum principle $v > 0$ in $\Omega$. We denote the graph by $\Sigma := \{(x, v(x)) : x \in \Omega\}$ and its upward unit normal by
 \[
 N = \frac{(-Dv, 1)}{\sqrt{1 + |Dv|^2}} = (-Tv, N_3), \qquad N_3 := \frac{1}{\sqrt{1 + |Dv|^2}} > 0 \quad \text{in } \Omega.
 \]
@@ -414,7 +414,7 @@ Finally, for any $x \in \Omega_k$ with $|x| \ge \frac{1}{2}$, let $\hat r := x/|
   \draw[->, black!55, line width=0.7pt] (0.0, -1.25) -- (0.0, 3.85) node[above, font=\footnotesize] {$z$};
 
   \draw[black!50, densely dashed, line width=0.95pt] (3.20, 0.0) arc (0:180:3.20);
-  \node[anchor=south east, font=\footnotesize, text=black!65] at (-1.15, 3.22) {Hemisphere $S^2_+$};
+  \node[anchor=south east, font=\footnotesize, text=black!65] at (-1.68, 3.38) {Hemisphere $S^2_+$};
 
   \draw[blue!75!black, line width=1.45pt, smooth]
     plot coordinates {
@@ -439,9 +439,8 @@ Finally, for any $x \in \Omega_k$ with $|x| \ge \frac{1}{2}$, let $\hat r := x/|
   \coordinate (P) at (2.98, 0.82);
   \coordinate (Pb) at (3.04, 0.0);
 
-  \draw[red!70!black, densely dotted, line width=0.95pt] (0,0) -- (3.04, 0.0);
-  \draw[->, red!70!black, line width=0.85pt] (3.04, 0.0) -- (3.04, 0.72);
-  \node[anchor=west, font=\scriptsize, text=red!70!black, align=left] at (3.12, 0.48)
+  \draw[->, red!70!black, line width=0.85pt] (3.16, 0.0) -- (3.16, 0.68);
+  \node[anchor=west, font=\scriptsize, text=red!70!black, align=left] at (3.24, 0.42)
     {Steep rim\\[-1pt]($|Dv_k|$ large)};
 
   \draw[teal!50!black, line width=1.15pt, ->] (Oa) -- (3.40, 1.05);
@@ -457,23 +456,23 @@ Finally, for any $x \in \Omega_k$ with $|x| \ge \frac{1}{2}$, let $\hat r := x/|
     at (1.55, -0.45)
     {Uniform transversality from $O_a$:\\
      $\langle P - O_a, N_k(P)\rangle \ge \tfrac{1}{4}$ everywhere\\
-     $\implies |\nabla_{S^2} u_k| < 8$ globally (zero GMT)};
+     $\implies |\nabla_{S^2} u_k| < 8$ globally (classical PDE only)};
 
-  \draw[teal!50!black, line width=0.7pt] (0.0, -0.40) arc (90:15:0.40);
+  \draw[teal!50!black, line width=0.7pt] (0.0, -0.42) arc (90:15:0.38);
   \node[anchor=west, font=\scriptsize, text=teal!45!black, inner sep=0.5pt]
-    at (0.05, -0.19) {$\phi_{\Gamma_k}$};
+    at (0.06, -0.26) {$\phi_{\Gamma_k}$};
 
   \coordinate (Pl) at (-2.78, 1.48);
   \fill[blue!75!black] (Pl) circle (2.2pt);
-  \draw[->, green!40!black, line width=1.1pt] (Pl) -- ++(-0.82, 0.45);
+  \draw[->, green!40!black, line width=1.1pt] (Pl) -- ++(-0.82, 0.45) node[below left, font=\scriptsize\bfseries, text=green!35!black] {$N_k$};
   \node[anchor=south east, font=\scriptsize, text=green!35!black, align=right] at (-3.15, 2.08)
     {Moving-plane cone\\[-1pt](Lemma 2.2, $|x|\ge\tfrac{1}{2}$):\\[-1pt]$-\hat r \cdot Dv_k > \tfrac{1}{2}|Dv_k|$};
 \end{tikzpicture}}
-\caption{\textbf{Shifted-origin radial-graph projection (Theorem~\ref{thm:conv}).} Near the equator, the CMC-$1$ graph $\Sigma_k$ can approach a vertical rim ($|Dv_k|$ large), breaking vertical-graph gradient bounds. Lowering the projection center to $O_a = (0, 0, -\frac{1}{4})$ combines the moving-plane cone bound (Lemma~\ref{lem:cone}, $|x| \ge \frac{1}{2}$) with interior $C^1$ convergence (Lemma~\ref{lem:barrier}, $|x| \le \frac{1}{2}$) to enforce uniform transversality $\langle P - O_a, N_k(P) \rangle \ge \frac{1}{4}$ everywhere on $\Sigma_k$, yielding the global radial-graph gradient bound $|\nabla_{\Stwo} u_k| < 8$ with zero geometric measure theory.}
+\caption{\textbf{Shifted-origin radial-graph projection (Theorem~\ref{thm:conv}).} Near the equator, the CMC-$1$ graph $\Sigma_k$ can approach a vertical rim ($|Dv_k|$ large), breaking vertical-graph gradient bounds. Lowering the projection center to $O_a = (0, 0, -\frac{1}{4})$ combines the moving-plane cone bound (Lemma~\ref{lem:cone}, $|x| \ge \frac{1}{2}$) with interior $C^1$ convergence (Lemma~\ref{lem:barrier}, $|x| \le \frac{1}{2}$) to enforce uniform transversality $\langle P - O_a, N_k(P) \rangle \ge \frac{1}{4}$ everywhere on $\Sigma_k$, yielding the global radial-graph gradient bound $|\nabla_{\Stwo} u_k| < 8$ without geometric measure theory. Here $\phi_{\Gamma_k}$ denotes the colatitude of the projected boundary curve $\Gamma_k = \Pi_a(\partial\Sigma_k)$ from $O_a$, and $u_k$ is the log-radius of the radial graph $\Sigma_k = \{O_a + e^{u_k(\omega)}\omega\}$ (Theorem~\ref{thm:conv}, Step~1).}
 \label{fig:shifted}
 \end{figure}
 
-\begin{theorem}[Unconditional zero-GMT $C^{2,\gamma}$ convergence to $\Stwop$]\label{thm:conv}
+\begin{theorem}[Unconditional $C^{2,\gamma}$ convergence to $\Stwop$]\label{thm:conv}
 Parameterize the closed upper hemisphere $\overline{\Stwop}$ by colatitude $\phi \in [0, \pi/2]$ and azimuth $\theta \in \Sone$, with unit normal $\mathbf{n}(\phi, \theta) := (\sin\phi\cos\theta, \sin\phi\sin\theta, \cos\phi)$. Let $\{\Omega_k\}$ be a sequence of bounded planar domains whose polar boundaries satisfy $\|r_k - 1\|_{C^{2,\gamma}(\Sone)} \to 0$ for some $\gamma \in (0, 1)$, and suppose $v_k \in C^2(\Omega_k) \cap C^0(\overline{\Omega_k})$ solves~\eqref{eq:cmc-norm} on $\Omega_k$. Then for all sufficiently large $k$, the graph $\Sigma_k = \operatorname{graph}(v_k)$ is an embedded $C^{2,\gamma}$ CMC-$1$ normal graph over $\overline{\Stwop}$,
 \begin{equation}\label{eq:normal-graph}
 \overline{\Sigma_k} = \bigl\{(1 + \psi_k(\phi, \theta))\,\mathbf{n}(\phi, \theta) : (\phi, \theta) \in \overline{\Stwop}\bigr\}, \qquad \psi_k(\pi/2, \theta) = r_k(\theta) - 1,
@@ -605,7 +604,7 @@ Here $\bar h_\alpha = -\alpha^{7/2}$ and $\tilde h_\alpha(\theta) = -2\alpha^{7/
 \begin{equation}\label{eq:exact-ext}
 \mathcal{E}(\tilde h_\alpha)(\phi, \theta) = -2\alpha^{7/2}\!\left[\operatorname{Re}\!\left(\frac{qz}{1 - qz}\right) + \cos\phi\,\log\frac{1}{|1 - qz|}\right].
 \end{equation}
-On $\overline{\D}$ we have $|1 - qz| \ge \frac{1}{3}(\alpha + |1 - z|)$, $\cos\phi = \frac{1 - |z|^2}{1 + |z|^2} \le 2|1 - z|$, and the spherical metric $g_{\Stwo} = \frac{4}{(1+|z|^2)^2}|dz|^2$ has conformal factor in $[1, 4]$. Because $t\log(3/t) \le 3/e$ on $(0, 3]$, the logarithmic term $\cos\phi\log\frac{1}{|1 - qz|}$ and its first two derivatives are bounded by $O((\alpha + |1 - z|)^{-(k+1)})$ for $k = 0, 1, 2$ without logarithmic loss. Direct differentiation of~\eqref{eq:exact-ext} therefore yields
+On $\overline{\D}$ we have $|1 - qz| \ge \frac{1}{3}(\alpha + |1 - z|)$, $\cos\phi = \frac{1 - |z|^2}{1 + |z|^2} \le 2|1 - z|$, and the spherical metric $g_{\Stwo} = \frac{4}{(1+|z|^2)^2}|dz|^2$ has conformal factor in $[1, 4]$. Because $t\log(3/t) \le 3/e$ on $(0, 3]$ (using $\cos\phi \le 2|1 - z|$ and $\log(3/t) \le \frac{3}{et}$), the logarithmic term $\cos\phi\log\frac{1}{|1 - qz|}$ and its first two derivatives are bounded by $O((\alpha + |1 - z|)^{-(k+1)})$ for $k = 0, 1, 2$ without logarithmic loss. Direct differentiation of~\eqref{eq:exact-ext} therefore yields
 \begin{gather*}
 |\mathcal{E}(\tilde h_\alpha)| \lesssim \frac{\alpha^{7/2}}{\alpha + |1-z|} \le \alpha^{5/2}, \qquad |\nabla_{\Stwo}\mathcal{E}(\tilde h_\alpha)| \lesssim \frac{\alpha^{7/2}}{(\alpha + |1-z|)^2} \le \alpha^{3/2}, \\
 |\nabla_{\Stwo}^2\mathcal{E}(\tilde h_\alpha)| \lesssim \frac{\alpha^{7/2}}{(\alpha + |1-z|)^3} \le \alpha^{1/2}.
@@ -653,7 +652,7 @@ We now prove Theorem~\ref{thm:dichotomy} (illustrated alongside the Poisson-kern
 \centering
 \resizebox{\textwidth}{!}{\begin{tikzpicture}[>=Latex, font=\small]
 \begin{scope}[xshift=0.0cm, yshift=0.0cm]
-  \node[anchor=west, font=\bfseries\small] at (-2.65, 2.48)
+  \node[anchor=west, font=\bfseries\small] at (-2.65, 2.66)
     {(a) Real-analytic $\Omega_\alpha$ (Theorem~1.1)};
 
   \draw[black!55, densely dashed, line width=0.95pt] (0.0, 0.0) circle (1.75cm);
@@ -681,25 +680,25 @@ We now prove Theorem~\ref{thm:dichotomy} (illustrated alongside the Poisson-kern
 \end{scope}
 
 \begin{scope}[xshift=6.05cm, yshift=0.0cm]
-  \node[anchor=west, font=\bfseries\small] at (0.0, 2.48)
+  \node[anchor=west, font=\bfseries\small] at (0.0, 2.66)
     {(b) Sharp near-disk dichotomy (Theorem~1.2)};
 
-  \filldraw[fill=red!24, draw=red!72!black, line width=0.95pt] (0.20, 0.22) rectangle (3.95, 1.28);
-  \filldraw[fill=teal!44!green!46, draw=green!30!black, line width=0.95pt] (3.95, 0.22) rectangle (5.80, 1.28);
+  \filldraw[fill=red!14, draw=red!72!black, line width=0.95pt] (0.20, 0.22) rectangle (3.95, 1.28);
+  \filldraw[fill=teal!36!green!40, draw=green!30!black, line width=0.95pt, postaction={pattern=north east lines, pattern color=green!25!black!26}] (3.95, 0.22) rectangle (5.80, 1.28);
 
   \node[font=\scriptsize\bfseries, text=red!70!black, align=center] at (2.075, 0.75)
     {NO classical solution\\[-1pt]\normalfont ($\delta < \delta_{\mathrm{crit}}(f)$)};
-  \node[font=\scriptsize\bfseries, text=green!20!black, align=center] at (4.875, 0.75)
+  \node[font=\scriptsize\bfseries, text=green!15!black, align=center] at (4.875, 0.75)
     {UNIQUE\\[-1pt]solution\\[-1pt]\normalfont ($\delta > \delta_{\mathrm{crit}}$)};
 
   \draw[->, thick] (0.10, 0.22) -- (6.00, 0.22);
-  \node[anchor=north, font=\scriptsize] at (3.05, -0.66)
+  \node[anchor=north, font=\scriptsize] at (3.05, -0.82)
     {Normalized 2nd-order area deficit $\delta = \lim_{\varepsilon\to 0}\frac{\pi - |\Omega_\varepsilon|}{\pi\varepsilon^2}$};
 
   \draw[thick, black] (1.10, 0.22) -- (1.10, 0.06);
   \node[anchor=north, font=\scriptsize\bfseries] at (1.10, 0.04) {$0$};
-  \node[anchor=south, font=\scriptsize, text=red!75!black, align=center] at (1.10, 1.40) {Fixed area\\[-2pt](always fails!)};
-  \draw[->, red!75!black, line width=0.7pt] (1.10, 1.40) -- (1.10, 1.30);
+  \node[anchor=south, font=\scriptsize, text=red!75!black, align=center] at (1.10, 1.62) {Fixed area\\[-2pt](always fails!)};
+  \draw[->, red!75!black, line width=0.8pt] (1.10, 1.60) -- (1.10, 1.31);
 
   \draw[thick, red!75!black] (2.62, 0.22) -- (2.62, 0.06);
   \node[anchor=north, font=\scriptsize, text=red!75!black] at (2.62, 0.04) {$E_\varepsilon$ ($\delta\!=\!1$)};
@@ -709,12 +708,12 @@ We now prove Theorem~\ref{thm:dichotomy} (illustrated alongside the Poisson-kern
   \node[anchor=north, font=\scriptsize, align=center] at (3.95, 0.04) {$\tfrac{15}{8}$\\[0pt]\tiny (ellipse)};
 
   \node[anchor=north west, font=\scriptsize, align=left, draw=black!35, fill=gray!5, rounded corners=2pt, inner sep=4pt]
-    at (-0.05, -1.30)
+    at (-0.05, -1.48)
     {\textbf{Exact positive-kernel identity (for every $f$ with a mode $m \ge 2$):}\\[2pt]
      $\delta_{\mathrm{crit}}(f) = \frac{1}{4\pi^2}\!\iint (\pi-\tau)\sin\tau\,w(\theta)w(\theta-\tau)\,d\theta\,d\tau > 0$ \quad (ellipse: $\tfrac{15}{8}$).};
 \end{scope}
 \end{tikzpicture}}
-\caption{\textbf{Boundary overhang on $\Omega_\alpha$ and universal near-disk instability (Theorems~\ref{thm:refutation} and~\ref{thm:dichotomy}).} \textbf{(a)} The strictly convex real-analytic Poisson-kernel domain $\Omega_\alpha \Subset B_1$ satisfies all three sharp disk inequalities strictly yet forces negative boundary normal $N_3(0) < 0$ at $\theta = 0$, preventing any classical CMC-$1$ graph. \textbf{(b)} Sharp second-order near-disk solvability dichotomy: the exact positive-kernel identity~\eqref{eq:pos-kernel} forces $\delta_{\mathrm{crit}}(f) > 0$ for every smooth non-circular first-order perturbation, so fixed-area deformations ($\delta = 0$) and near-circular ellipses ($E_\varepsilon$, $\delta = 1 < \tfrac{15}{8}$) always fail classical solvability.}
+\caption{\textbf{Boundary overhang on $\Omega_\alpha$ and universal near-disk instability (Theorems~\ref{thm:refutation} and~\ref{thm:dichotomy}).} \textbf{(a)} The strictly convex real-analytic Poisson-kernel domain $\Omega_\alpha \Subset B_1$ satisfies all three sharp disk inequalities strictly yet forces negative boundary normal $N_3(0) < 0$ at $\theta = 0$, preventing any classical CMC-$1$ graph. \textbf{(b)} Sharp second-order near-disk solvability dichotomy: with $w := \mathcal{D}_L f + \mu_-(f) \ge 0$, the exact positive-kernel identity~\eqref{eq:pos-kernel} forces $\delta_{\mathrm{crit}}(f) > 0$ for every smooth non-circular first-order perturbation, so fixed-area deformations ($\delta = 0$) and near-circular ellipses ($E_\varepsilon$, $\delta = 1 < \tfrac{15}{8}$) always fail classical solvability.}
 \label{fig:counterexample-dichotomy}
 \end{figure}
 
@@ -756,11 +755,11 @@ c_\varepsilon^2 = \varepsilon^2\bigl(\delta + \Lambda_{\mathrm{area}}(f)\bigr) +
 \]
 If $\delta + \Lambda_{\mathrm{area}}(f) < 0$, this is immediately impossible for small $\varepsilon$. If $0 \le \delta + \Lambda_{\mathrm{area}}(f) < \mu_-(f)^2$, then $|c_\varepsilon| = \varepsilon\sqrt{\delta + \Lambda_{\mathrm{area}}(f)} + o(\varepsilon)$, so at a minimizer $\theta_0$ of $\mathcal{D}_L f$ we obtain $N_3(\theta_0) \le \varepsilon\bigl(\sqrt{\delta + \Lambda_{\mathrm{area}}(f)} - \mu_-(f)\bigr) + o(\varepsilon) < 0$, contradicting $N_3 \ge 0$.
 
-\emph{Existence ($\delta > \delta_{\mathrm{crit}}(f)$):} Set $\tilde c_* := \sqrt{\delta + \Lambda_{\mathrm{area}}(f)} > \mu_-(f) > 0$ and $\eta := \frac{1}{2}(\tilde c_* - \mu_-(f)) > 0$. For each fixed small $\varepsilon > 0$ and each $c \in [\varepsilon(\tilde c_* - \eta), \varepsilon(\tilde c_* + \eta)]$, the projected Lyapunov--Schmidt equation
+\emph{Existence ($\delta > \delta_{\mathrm{crit}}(f)$):} Set $\tilde c_* := \sqrt{\delta + \Lambda_{\mathrm{area}}(f)} > \mu_-(f) > 0$, $\eta := \frac{1}{2}(\tilde c_* - \mu_-(f)) > 0$, and decompose $h_\varepsilon := R_\varepsilon - 1 = \bar h_\varepsilon + \tilde h_\varepsilon$ into its mean $\bar h_\varepsilon$ and mean-zero part $\tilde h_\varepsilon$ as in Lemma~\ref{lem:jacobi}(3). Letting $\Pi^\perp$ denote the $L^2(\Stwop)$-orthogonal projection onto $\{\cos\phi\}^\perp$, for each fixed small $\varepsilon > 0$ and each $c \in [\varepsilon(\tilde c_* - \eta), \varepsilon(\tilde c_* + \eta)]$ the projected Lyapunov--Schmidt equation
 \[
 L w = \Pi^\perp\bigl(\mathcal{N}(-c\cos\phi + \mathcal{E}(\tilde h_\varepsilon) + \bar h_\varepsilon e_0 + w) - 2\bar h_\varepsilon\bigr), \qquad w \in C^{2,\gamma}_0(\overline{\Stwop}) \cap \{\cos\phi\}^\perp
 \]
-is a contraction on a small ball of radius $C\varepsilon^2$ in $C^{2,\gamma}_0(\overline{\Stwop}) \cap \{\cos\phi\}^\perp$ (as $L$ is a Banach-space isomorphism there and $D\mathcal{N}(0) = 0$), producing a unique solution $w(c, \varepsilon)$ depending continuously on $c$ with $\|w(c, \varepsilon)\|_{C^{2,\gamma}} = O(\varepsilon^2)$. Thus $\Sigma(c, \varepsilon) := \mathbf{X}_{\psi(c,\varepsilon)}(\Stwop)$ spans $\partial\Omega_\varepsilon \times \{0\}$ and has inward mean curvature satisfying
+is a contraction on a small ball of radius $C\varepsilon^2$ in $C^{2,\gamma}_0(\overline{\Stwop}) \cap \{\cos\phi\}^\perp$ (as $L$ is a Banach-space isomorphism there and $D\mathcal{N}(0) = 0$), producing a unique solution $w(c, \varepsilon)$ depending continuously on $c$ with $\|w(c, \varepsilon)\|_{C^{2,\gamma}} = O(\varepsilon^2)$. Setting $\psi(c, \varepsilon) := -c\cos\phi + \mathcal{E}(\tilde h_\varepsilon) + \bar h_\varepsilon e_0 + w(c, \varepsilon)$, the normal graph $\Sigma(c, \varepsilon) := \mathbf{X}_{\psi(c,\varepsilon)}(\Stwop)$ spans $\partial\Omega_\varepsilon \times \{0\}$ and has inward mean curvature satisfying
 \[
 2\mathcal{H}(\psi(c, \varepsilon)) - 2 = \lambda(c, \varepsilon)\cos\phi
 \]
@@ -780,7 +779,7 @@ Thus $N_3^+ > 0$ everywhere on $\overline{\Sigma_\varepsilon^+}$, so the vertica
 
 \section{Golden-Ratio Coarea Height Theorem and Area Threshold}\label{sec:golden}
 
-We now turn to positive existence theorems on general bounded convex domains $\Omega \subset \R^2$. Previously, combining the L\'opez--Montiel height-area inequality $M \le A(\Sigma)/(2\pi)$~\cite{LopezMontiel1996} with the volume-area bound $A(\Sigma) \le (1 + 2M)|\Omega|$ yielded the classical Ripoll~\cite{Ripoll2001} / L\'opez~\cite{Lopez2002} height estimate $M \le \frac{s}{2(1-s)}$ in terms of normalized area $s = |\Omega|/\pi$, which hits the half-cylinder barrier ceiling $M = \frac{1}{2}$ at $s = \frac{1}{2}$ (Figure~\ref{fig:golden}(b)). Remarkably, our coarea convex-envelope height bound $\Psi(\sqrt{s})$ coincides with the exact spherical-cap height all the way up to $s = u_*^2 = \frac{3 - \sqrt{5}}{2} \approx 0.382$---precisely Montiel's (2001)~\cite{Montiel2001} golden-ratio area threshold---before transitioning smoothly to a logarithmic bound that stays below $\frac{1}{2}$ up to $s = R_{\max}^2 \approx 0.7271$.
+We now turn to positive existence theorems on general bounded convex domains $\Omega \subset \R^2$. Our coarea convex-envelope height bound $\Psi(\sqrt{s})$ (in terms of normalized area $s = |\Omega|/\pi$) coincides with the exact spherical-cap height all the way up to $s = u_*^2 = \frac{3 - \sqrt{5}}{2} \approx 0.382$---precisely Montiel's (2001)~\cite{Montiel2001} golden-ratio area threshold---before transitioning smoothly to a logarithmic bound that stays below the half-cylinder barrier ceiling $M = \frac{1}{2}$ up to $s = R_{\max}^2 \approx 0.7271$. By contrast, combining the classical L\'opez--Montiel height-area inequality $M \le A(\Sigma)/(2\pi)$~\cite{LopezMontiel1996} with the volume-area bound $A(\Sigma) \le (1 + 2M)|\Omega|$ yielded the prior Ripoll~\cite{Ripoll2001} / L\'opez~\cite{Lopez2002} estimate $M \le \frac{s}{2(1-s)}$, which hits $M = \frac{1}{2}$ already at $s = \frac{1}{2}$ (Figure~\ref{fig:golden}(b)).
 
 Both Theorem~\ref{thm:golden} and Theorem~\ref{thm:circumradius} rest on the following standard half-cylinder barrier and continuity-exhaustion reduction.
 
@@ -890,7 +889,7 @@ For~(2), take smooth strictly convex $\Omega_k \uparrow \Omega$ and let $I_k \su
   \node[anchor=west, font=\scriptsize\bfseries, text=green!25!black, fill=white, inner sep=0.8pt] at (axis cs:0.742, 0.065) {$0.7271$};
 \end{axis}
 \end{tikzpicture}}
-\caption{\textbf{Golden-ratio convex envelope and improved height bound (Theorem~\ref{thm:golden}).} \textbf{(a)} The coarea integrand $\phi(u) = \sqrt{1-u^2}/u$ changes from convex to concave at $u = \sqrt{2/3}$; its exact lower convex envelope $\phi^{**}(u)$ on $(0, 1]$ leaves $\phi$ along the tangent line from $(1, 0)$ touching at the golden ratio conjugate $u_* = (\sqrt{5}-1)/2 \approx 0.618$. \textbf{(b)} Integrating $1/\phi^{**}$ yields the height bound $\Psi(\sqrt{s})$, which coincides with the exact spherical-cap height up to $s = u_*^2 \approx 0.382$ (Montiel's 2001 area threshold) and crosses the half-cylinder barrier ceiling $M|H| = \frac{1}{2}$ at $s = R_{\max}^2 \approx 0.7271$---a $+45.4\%$ leap over Ripoll (2001) / L\'opez (2002)'s $0.500$.}
+\caption{\textbf{Golden-ratio convex envelope and improved height bound (Theorem~\ref{thm:golden}).} \textbf{(a)} In the normalized slope variable $u = |Dv|/\sqrt{1+|Dv|^2}$, the coarea integrand $\phi(u) = \sqrt{1-u^2}/u$ changes from convex to concave at $u = \sqrt{2/3}$; its exact lower convex envelope $\phi^{**}(u)$ on $(0, 1]$ leaves $\phi$ along the tangent line from $(1, 0)$ touching at the golden ratio conjugate $u_* = (\sqrt{5}-1)/2 \approx 0.618$. \textbf{(b)} Integrating $1/\phi^{**}$ yields the height bound $\Psi(\sqrt{s})$, which coincides with the exact spherical-cap height up to $s = u_*^2 \approx 0.382$ (Montiel's 2001 area threshold) and crosses the half-cylinder barrier ceiling $M|H| = \frac{1}{2}$ at $s = R_{\max}^2 \approx 0.7271$---a $+45.4\%$ leap over Ripoll (2001) / L\'opez (2002)'s $0.500$.}
 \label{fig:golden}
 \end{figure}
 
@@ -944,13 +943,13 @@ To break past the global height ceiling $M = \frac{1}{2|H|}$, observe that Lemma
 \centering
 \resizebox{\textwidth}{!}{\begin{tikzpicture}[>=Latex, font=\small]
 \begin{scope}[xshift=0.0cm, yshift=0.0cm, scale=2.45]
-  \node[anchor=west, font=\small\bfseries] at (-1.08, 1.28)
+  \node[anchor=west, font=\small\bfseries] at (-1.08, 1.36)
     {(a) Supporting line forced left};
 
   \def\Rrad{0.875}
-  \def\xp{-0.82}      %
-  \def\xstar{-0.6775} %
-  \def\xslice{-0.3212}%
+  \def\xp{-0.82}
+  \def\xstar{-0.6775}
+  \def\xslice{-0.3212}
 
   \draw[blue!65!black, line width=1.05pt, fill=blue!5] (0,0) circle (\Rrad);
 
@@ -975,7 +974,7 @@ To break past the global height ceiling $M = \frac{1}{2|H|}$, observe that Lemma
   \node[anchor=north, font=\scriptsize\bfseries, text=red!75!black] at (\xp, -0.98) {$x_{\tilde p}$};
 
   \draw[gray!65!black, densely dashed, line width=0.75pt] (\xstar, -0.96) -- (\xstar, 0.96);
-  \node[anchor=south west, font=\scriptsize, text=gray!70!black] at (\xstar-0.03, 0.96) {$-\tfrac{1}{2}-\eta$};
+  \node[anchor=south, font=\scriptsize, text=gray!70!black] at (\xstar+0.08, 0.97) {$x_0^* = -\tfrac{1}{2}-\eta$};
 
   \draw[orange!85!black, line width=1.15pt, dashed] (\xslice, -0.96) -- (\xslice, 0.96);
   \node[anchor=north, font=\scriptsize\bfseries, text=orange!80!black] at (\xslice, -0.98) {$x_{\tilde p} + x_0$};
@@ -984,8 +983,8 @@ To break past the global height ceiling $M = \frac{1}{2|H|}$, observe that Lemma
   \node[font=\scriptsize, text=blue!65!black] at (0.42, 0.44) {$tR$};
 
   \draw[<->, orange!80!black, line width=0.8pt] (\xp+0.015, -0.34) -- (\xslice-0.015, -0.34);
-  \node[anchor=south, font=\scriptsize\bfseries, text=orange!80!black, fill=green!14!teal!18, inner sep=1pt]
-    at ({0.5*(\xp+\xslice)}, -0.30) {$x_0$};
+  \node[anchor=north, font=\scriptsize\bfseries, text=orange!75!black, fill=white, fill opacity=0.90, text opacity=1, inner sep=1pt, rounded corners=1pt]
+    at ({0.5*(\xp+\xslice)+0.05}, -0.38) {$x_0$};
 \end{scope}
 
 \begin{scope}[xshift=4.25cm, yshift=-2.20cm]
@@ -994,14 +993,14 @@ To break past the global height ceiling $M = \frac{1}{2|H|}$, observe that Lemma
       xmin=-0.98, xmax=0.98,
       ymin=0.0, ymax=0.98,
       xlabel={$x$ (horizontal coordinate across $B_{tR}$)},
-      ylabel={Height $z$ ($H = 1$)},
+      ylabel={Height $z$ ($|H| = 1$)},
       title style={font=\small\bfseries},
       title={(b) Slice $\{x = x_{\tilde p}+x_0\}$ stays below $M_* < \tfrac{1}{2}$},
       axis lines=left,
       grid=major, grid style={gray!16},
       tick label style={font=\scriptsize},
       label style={font=\footnotesize},
-      legend style={at={(0.50,0.98)}, anchor=north, font=\scriptsize, fill=white, fill opacity=0.96, draw=gray!40, legend columns=1}
+      legend style={at={(0.50,0.98)}, anchor=north, font=\scriptsize, fill=white, fill opacity=0.96, draw=gray!40, legend columns=1, legend cell align=left}
   ]
     \addplot[red!70!black, densely dashed, line width=0.95pt, domain=-0.95:0.95, samples=2, forget plot] {0.5};
 
@@ -1014,10 +1013,10 @@ To break past the global height ceiling $M = \frac{1}{2|H|}$, observe that Lemma
     \addlegendentry{Half-cylinder barrier $\psi$ ($M_* = 0.465$)}
 
     \addplot[teal!60!black, line width=1.15pt, dashdotted, domain=-0.82:0.84, samples=80]
-      {0.986*(sqrt(1 - ((x-0.01)/0.83)^2 * 0.765625) - 0.484123)};
+      {0.91*(sqrt(1 - ((x-0.01)/0.83)^2 * 0.765625) - 0.484123)};
     \addlegendentry{CMC graph $\tilde v \le w_{tR}$}
 
-    \draw[red!75!black, line width=0.9pt] (axis cs:-0.82, 0) -- (axis cs:-0.82, 0.25);
+    \draw[red!75!black, densely dashed, line width=0.8pt] (axis cs:-0.82, 0) -- (axis cs:-0.82, 0.50);
     \draw[orange!85!black, dashed, line width=1.05pt] (axis cs:-0.321227, 0) -- (axis cs:-0.321227, 0.50);
 
     \addplot[only marks, mark=*, mark size=2.2pt, blue!70!black, forget plot] coordinates {(0.0, 0.5159)};
@@ -1026,23 +1025,23 @@ To break past the global height ceiling $M = \frac{1}{2|H|}$, observe that Lemma
 
     \node[anchor=south, font=\scriptsize\bfseries, text=blue!70!black, fill=white, fill opacity=0.90, text opacity=1, inner sep=1pt]
       at (axis cs:0.0, 0.545) {Global peak $> \tfrac{1}{2}$};
-    \draw[->, orange!80!black, line width=0.8pt] (axis cs:-0.02, 0.30) -- (axis cs:-0.29, 0.445);
-    \node[anchor=north, font=\scriptsize\bfseries, text=orange!80!black, align=center, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.2pt]
-      at (axis cs:0.05, 0.30) {Slice $\le M_* < \tfrac{1}{2}$:\\[1.5pt]\normalfont barrier locks $|D\tilde v(\tilde p)|$};
+    \draw[->, orange!65!black, line width=0.85pt] (axis cs:0.02, 0.29) -- (axis cs:-0.29, 0.448);
+    \node[anchor=north, font=\scriptsize\bfseries, text=orange!60!black, align=center, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.2pt]
+      at (axis cs:0.22, 0.29) {Slice $\le M_* < \tfrac{1}{2}$:\\[1.5pt]\normalfont barrier locks $|D\tilde v(\tilde p)|$};
     \node[anchor=south east, font=\scriptsize\bfseries, text=red!70!black] at (axis cs:0.95, 0.508) {$z = \tfrac{1}{2}$};
     \node[anchor=south east, font=\scriptsize\bfseries, text=red!75!black] at (axis cs:-0.84, 0.015) {$\tilde p$};
   \end{axis}
 \end{scope}
 \end{tikzpicture}}
-\caption{\textbf{Slice-adapted circumradius barrier breaking past $M = \frac{1}{2|H|}$ (Theorem~\ref{thm:circumradius}).} \textbf{(a)} In Case~2 ($L(\tilde\Omega) > \sqrt{3}\,\pi - \varepsilon_0$), perimeter monotonicity for nested convex bodies forces the supporting line $\{x = x_{\tilde p}\}$ uniformly to the left of $-\frac{1}{2} - \eta(tR)$ (shown at $tR = 0.875$, $x_{\tilde p} = -0.82$, $x_0^* = -0.6775$). \textbf{(b)} Although the circumscribed spherical cap $w_{tR}$ and CMC graph $\tilde v$ rise strictly above $z = \frac{1}{2}$ near the origin, along the inward slice $\{x = x_{\tilde p} + x_0\}$ ($M_* = 0.465$, $x_0 \approx 0.4988$) both stay strictly below $M_* < \frac{1}{2}$, allowing the half-cylinder barrier $\psi$ (thick dashed curve) to lock $|D\tilde v(\tilde p)|$ cleanly.}
+\caption{\textbf{Slice-adapted circumradius barrier breaking past $M = \frac{1}{2|H|}$ (Theorem~\ref{thm:circumradius}).} \textbf{(a)} In Case~2 ($L(\tilde\Omega) > \sqrt{3}\,\pi - \varepsilon_0$), perimeter monotonicity for nested convex bodies forces the supporting line $\{x = x_{\tilde p}\}$ uniformly to the left of $x_0^* := -\frac{1}{2} - \eta(tR)$ (shown at $tR = 0.875$, $x_{\tilde p} = -0.82$, $x_0^* \approx -0.6775$). \textbf{(b)} Although the circumscribed spherical cap $w_{tR}$ rises strictly above $z = \frac{1}{2}$ near the origin (so the global cap bound fails to certify $\max \tilde v < \frac{1}{2}$), along the inward slice $\{x = x_{\tilde p} + x_0\}$ ($M_* = 0.465$, $x_0 \approx 0.4988$) both $w_{tR}$ and $\tilde v$ stay strictly below $M_* < \frac{1}{2}$, allowing the half-cylinder barrier $\psi$ (thick dashed curve) to lock $|D\tilde v(\tilde p)|$ cleanly.}
 \label{fig:circumradius}
 \end{figure}
 
 \begin{proof}[Proof of Theorem~\ref{thm:circumradius}]
-Normalize $H = 1$.
+Normalize $|H| = 1$ via~\eqref{eq:cmc-norm}.
 
 \medskip\noindent\emph{Step 1 (Strict monotonicity of $L_{\mathrm{seg}}$ on $[\frac{\sqrt{3}}{2}, 0.89]$).}
-From $\eta(s)^2 = s^2 - \frac{1}{4} - \sqrt{1 - s^2}$, differentiating on $(\frac{\sqrt{3}}{2}, 0.89]$ gives $2\eta\eta' = s\bigl(2 + (1 - s^2)^{-1/2}\bigr) > 4s$ (since $\sqrt{1 - s^2} \le \frac{1}{2}$), so $\eta'(s) > 2s/\eta(s)$. On $[\frac{\sqrt{3}}{2}, 0.89]$, we have $2s^2 \ge \frac{3}{2}$ while $\eta(s)^2 \le \eta(0.89)^2 = 0.7921 - 0.25 - \sqrt{0.2079} < 0.0862 < 0.09$, so $\eta(s) < 0.30$ (hence $c(s) = \frac{1}{2} + \eta(s) < 0.80 < \frac{\sqrt{3}}{2} \le s$, confirming $\beta(s) = \arccos(c(s)/s) \in (0, \frac{\pi}{2})$ is well-defined) and $\frac{1}{2}\eta(s) + \eta(s)^2 < 0.24 < \frac{3}{2}$. Thus
+From $\eta(s)^2 = s^2 - \frac{1}{4} - \sqrt{1 - s^2}$, differentiating on $(\frac{\sqrt{3}}{2}, 0.89]$ gives $2\eta\eta' = s\bigl(2 + (1 - s^2)^{-1/2}\bigr) > 4s$ (since $\sqrt{1 - s^2} < \frac{1}{2}$), so $\eta'(s) > 2s/\eta(s)$. On $[\frac{\sqrt{3}}{2}, 0.89]$, we have $2s^2 \ge \frac{3}{2}$ while $\eta(s)^2 \le \eta(0.89)^2 = 0.7921 - 0.25 - \sqrt{0.2079} < 0.0862 < 0.09$, so $\eta(s) < 0.30$ (hence $c(s) = \frac{1}{2} + \eta(s) < 0.80 < \frac{\sqrt{3}}{2} \le s$, confirming $\beta(s) = \arccos(c(s)/s) \in (0, \frac{\pi}{2})$ is well-defined) and $\frac{1}{2}\eta(s) + \eta(s)^2 < 0.24 < \frac{3}{2}$. Thus
 \[
 s c'(s) - c(s) = s\eta'(s) - \frac{1}{2} - \eta(s) > \frac{2s^2 - \frac{1}{2}\eta(s) - \eta(s)^2}{\eta(s)} > 0.
 \]
@@ -1053,7 +1052,7 @@ L_{\mathrm{seg}}'(s) = 2\bigl(\pi - \beta(s) + \sin\beta(s)\bigr) + 2s\bigl(\cos
 strictly. Since $L_{\mathrm{seg}}(\frac{\sqrt{3}}{2}) \approx 5.2010 < \sqrt{3}\,\pi \approx 5.4414 < L_{\mathrm{seg}}(0.89) \approx 5.5616$, there is a unique root $R_{\mathrm{crit}} \in (\frac{\sqrt{3}}{2}, 0.89)$ ($R_{\mathrm{crit}} = 0.87792173\ldots$).
 
 \medskip\noindent\emph{Step 2 (Uniform-in-$t$ slice-adapted dichotomy).}
-Fix any bounded convex $\Omega \subset \R^2$ with $R := R_{\mathrm{circ}}(\Omega) < R_{\mathrm{crit}}$, translate so $\Omega \subset B_R(0)$, and set $\varepsilon_0 := \frac{1}{2}\bigl(\sqrt{3}\,\pi - L_{\mathrm{seg}}(\max(R, \frac{\sqrt{3}}{2}))\bigr) > 0$. Take any smooth strictly convex $\Omega_k \subset \Omega$ and any $t \in I_k \setminus \{0\}$ along the connected continuity path $s \mapsto v_s$ of Lemma~\ref{lem:barrier-cont}(2) starting from $v_0 \equiv 0$, and let $\tilde v \in C^2(\overline{\tilde\Omega})$ solve~\eqref{eq:cmc-norm} on $\tilde\Omega := t\Omega_k \subset B_{tR}(0)$.
+Fix any bounded convex $\Omega \subset \R^2$ with $R := R_{\mathrm{circ}}(\Omega) < R_{\mathrm{crit}}$, translate so $\Omega \subset B_R(0)$, and set $\varepsilon_0 := \frac{1}{2}\bigl(\sqrt{3}\,\pi - L_{\mathrm{seg}}(\max(R, \frac{\sqrt{3}}{2}))\bigr) > 0$. Take any smooth strictly convex $\Omega_k \subset \Omega$ and any $t \in (0, 1]$ along a continuous path $s \mapsto v_s$ ($s \in [0, t]$) as in Lemma~\ref{lem:barrier-cont}(2) starting from $v_0 \equiv 0$, and let $\tilde v \in C^2(\overline{\tilde\Omega})$ solve~\eqref{eq:cmc-norm} on $\tilde\Omega := t\Omega_k \subset B_{tR}(0)$.
 
 \smallskip\noindent\emph{Case 1: $L(\tilde\Omega) \le \sqrt{3}\,\pi - \varepsilon_0$.}
 For each $s \in [0, t]$, set $\tilde v_s(\tilde x) := s\,v_s(\tilde x/s)$ on $s\Omega_k$ and let $\Sigma_s := \operatorname{graph}(\tilde v_s)$ have 3D surface area $A(\Sigma_s)$ (with $A(\Sigma_0) = 0$). Along $s \in [0, t]$, $L(s\Omega_k) \le L(\tilde\Omega) \le \sqrt{3}\,\pi - \varepsilon_0$. Since $\Sigma_s$ is a CMC-$1$ topological disk with Gauss curvature $K \le H^2 = 1$, the Barbosa--do Carmo surface isoperimetric inequality~\cite{BarbosaDoCarmo1978} gives $L(s\Omega_k)^2 \ge 4\pi A(\Sigma_s) - A(\Sigma_s)^2$. Continuity along $s \in [0, t]$ from $A(\Sigma_0) = 0$ keeps $A(\Sigma_t)$ on the lower branch:
@@ -1093,14 +1092,14 @@ Applying Lemma~\ref{lem:barrier-cont}(2) completes the proof.
 
 \section{Discussion}\label{sec:discussion}
 
-Our results reshape the landscape of the zero-boundary CMC Dirichlet problem on convex planar domains in two complementary ways:
+Our results clarify the threshold structure of the zero-boundary CMC Dirichlet problem on convex planar domains in two complementary ways:
 
 \begin{enumerate}
 \item \emph{Nonlocal boundary detachment destroys the disk thresholds.} Although $|\Omega|H^2 < \pi$ automatically enforces Giusti's strict interior Cheeger condition throughout $\Omega$, smooth strictly convex domains arbitrarily close to $B_1$ still fail classical solvability because the hemisphere's equatorial normal is already vertical ($N_3 \equiv 0$). Any smooth non-circular first-order perturbation immediately pushes the linearized normal negative at some boundary point, and the exact positive-kernel identity~\eqref{eq:pos-kernel} shows that the available flux budget at fixed area can never cancel this overhang.
 \item \emph{The classical $M = \frac{1}{2|H|}$ height ceiling is not a true barrier.} Theorem~\ref{thm:golden} sharpens the area-height mechanism by $45.4\%$ via the golden-ratio convex envelope, while Theorem~\ref{thm:circumradius} demonstrates for the first time that localizing the half-cylinder barrier onto an inward slice pushes curvature-free convex-domain existence strictly above the global half-cylinder height ceiling.
 \end{enumerate}
 
-Let $c_{\mathrm{area}}^*$, $c_{\mathrm{perim}}^*$, $c_{\mathrm{diam}}^*$, $c_{\mathrm{circ}}^*$, and $c_{\mathrm{width}}^*$ denote the infima of $|\Omega|$, $L(\Omega)$, $\diam(\Omega)$, $R_{\mathrm{circ}}(\Omega)$, and minimal width over all bounded convex planar domains $\Omega \subset \R^2$ for which~\eqref{eq:cmc-norm} ($H = 1$) fails to admit a classical solution. Because Theorem~\ref{thm:refutation}(2) exhibits a single strictly convex domain $\Omega_\alpha$ failing~\eqref{eq:cmc-norm} strictly inside all four unit-disk bounds, we already know strictly that $c_{\mathrm{area}}^* < \pi$, $c_{\mathrm{perim}}^* < 2\pi$, $c_{\mathrm{diam}}^* < 2$, and $c_{\mathrm{circ}}^* < 1$. Combining Theorems~\ref{thm:refutation}, \ref{thm:golden}, and~\ref{thm:circumradius} with~\cite{LopezMontiel1996,Ripoll2001,Lopez2001} yields the complete rigorous bounds in Table~\ref{tab:infima}. Among the five natural geometric invariants, only the minimal width threshold is presently known exactly: $c_{\mathrm{width}}^* = 1$. Indeed, any bounded convex domain of minimal width $w < 1$ fits inside a parallel strip of width $w$, where comparison against the enclosing horizontal circular cylinder cap gives $\max \tilde v \le \frac{1}{2}(1 - \sqrt{1 - w^2}) < \frac{1}{2}$ uniformly along the rescaled exhaustion $t\Omega_k$ (yielding classical existence via Lemma~\ref{lem:barrier-cont}, while Ripoll~\cite[Cor.~3]{Ripoll2001} includes $w = 1$ via the strong maximum principle against the infinite half-cylinder); conversely, long rectangles $[0, L_1] \times [0, w]$ with $w > 1$ violate Heinz's necessary flux condition $2|\Omega| \le L(\Omega)$ once $L_1 > \max\bigl(w, \frac{w}{w - 1}\bigr)$.
+Let $c_{\mathrm{area}}^*$, $c_{\mathrm{perim}}^*$, $c_{\mathrm{diam}}^*$, $c_{\mathrm{circ}}^*$, and $c_{\mathrm{width}}^*$ denote the infima of $|\Omega|$, $L(\Omega)$, $\diam(\Omega)$, $R_{\mathrm{circ}}(\Omega)$, and minimal width over all bounded convex planar domains $\Omega \subset \R^2$ for which~\eqref{eq:cmc-norm} ($|H| = 1$) fails to admit a classical solution. Because Theorem~\ref{thm:refutation}(2) exhibits a single strictly convex domain $\Omega_\alpha$ failing~\eqref{eq:cmc-norm} strictly inside all four unit-disk bounds, we already know strictly that $c_{\mathrm{area}}^* < \pi$, $c_{\mathrm{perim}}^* < 2\pi$, $c_{\mathrm{diam}}^* < 2$, and $c_{\mathrm{circ}}^* < 1$. Combining Theorems~\ref{thm:refutation}, \ref{thm:golden}, and~\ref{thm:circumradius} with~\cite{LopezMontiel1996,Ripoll2001,Lopez2001} yields the complete rigorous bounds in Table~\ref{tab:infima}. Among the five natural geometric invariants, only the minimal width threshold is presently known exactly: $c_{\mathrm{width}}^* = 1$. Indeed, any bounded convex domain of minimal width $w < 1$ fits inside a parallel strip of width $w$, where comparison against the enclosing horizontal circular cylinder cap gives $\max \tilde v \le \frac{1}{2}(1 - \sqrt{1 - w^2}) < \frac{1}{2}$ uniformly along the rescaled exhaustion $t\Omega_k$ (yielding classical existence via Lemma~\ref{lem:barrier-cont}, while Ripoll~\cite[Cor.~3]{Ripoll2001} includes $w = 1$ via the strong maximum principle against the infinite half-cylinder); conversely, long rectangles $[0, L_1] \times [0, w]$ with $w > 1$ violate Heinz's necessary flux condition $2|\Omega| \le L(\Omega)$ once $L_1 > \max\bigl(w, \frac{w}{w - 1}\bigr)$.
 
 \begin{table}[t]
 \centering
@@ -1109,7 +1108,7 @@ Let $c_{\mathrm{area}}^*$, $c_{\mathrm{perim}}^*$, $c_{\mathrm{diam}}^*$, $c_{\m
 \setlength{\tabcolsep}{3.0pt}
 \begin{tabular}{@{}llll@{}}
 \toprule
-\textbf{Sharp infimum ($H = 1$)} & \textbf{Proved lower bound} & \textbf{Proved upper bound} & \textbf{Status} \\
+\textbf{Sharp infimum ($|H| = 1$)} & \textbf{Proved lower bound} & \textbf{Proved upper bound} & \textbf{Status} \\
 \midrule
 Area $c_{\mathrm{area}}^*$ & $R_{\max}^2\pi = 0.72711697\ldots\,\pi$ (Thm.~\ref{thm:golden}) & $< \pi$ realized (Thm.~\ref{thm:refutation}) & Open in $[0.7271\pi, \pi)$ \\
 Perimeter $c_{\mathrm{perim}}^*$ & $\sqrt{3}\,\pi \approx 1.73205\,\pi$~\cite{LopezMontiel1996} & $< 2\pi$ realized (Thm.~\ref{thm:refutation}) & Open in $[\sqrt{3}\pi, 2\pi)$ \\
@@ -1118,7 +1117,7 @@ Circumradius $c_{\mathrm{circ}}^*$ & $R_{\mathrm{crit}} = 0.87792173\ldots$ (Thm
 Minimal width $c_{\mathrm{width}}^*$ & $1$~\cite{Ripoll2001,Lopez2001} & $1$ (long rectangles) & \textbf{Exact: $c_{\mathrm{width}}^* = 1$} \\
 \bottomrule
 \end{tabular}
-\caption{Rigorous proved bounds on the five sharp convex-domain non-existence infima for~\eqref{eq:cmc-norm} ($H = 1$).}
+\caption{Rigorous proved bounds on the five sharp convex-domain non-existence infima for~\eqref{eq:cmc-norm} ($|H| = 1$).}
 \label{tab:infima}
 \end{table}
 
@@ -1159,11 +1158,11 @@ Since $\partial_{ij}(\alpha_k(y_1^0)y_2) \equiv 0$, $V$ satisfies $\tilde a^{ij}
 \[
 |\nabla\tilde u_k(p) - \nabla\tilde u_k(q)| \le |\nabla\tilde u_k(p) - (0, \alpha_k(p_1))| + |\alpha_k(p_1) - \alpha_k(q_1)| + |(0, \alpha_k(q_1)) - \nabla\tilde u_k(q)| \le C_4 |p - q|^{\beta_1}.
 \]
-Thus $\|\tilde u_k\|_{C^{1,\beta_1}(\overline{B_{R/8}^+})} \le C_5$ uniformly in $k$. Covering $\Gamma_k$ by finitely many such balls and combining with interior Theorem~12.4 away from $\Gamma_k$ yields a uniform global bound $\|u_k\|_{C^{1,\beta_1}(\overline{\mathcal{D}_k})} \le C_5'$.
+Thus $\|\tilde u_k\|_{C^{1,\beta_1}(\overline{B_{R/8}^+})} \le C_5$ uniformly in $k$. Covering $\Gamma_k$ by finitely many such balls and combining with interior Theorem~12.4 of~\cite{GilbargTrudinger2001} away from $\Gamma_k$ yields a uniform global bound $\|u_k\|_{C^{1,\beta_1}(\overline{\mathcal{D}_k})} \le C_5'$.
 \end{enumerate}
 
 \medskip\noindent\emph{Step A.2 (Frozen-coefficient Schauder bootstrap and unshifted endpoint convergence).}
-In a fixed smooth stereographic chart, $\mathcal{D}_k$ is a $C^{2,\gamma}$ planar domain converging to $\mathcal{D}_0$ in $C^{2,\gamma}$, and~\eqref{eq:radial-pde} reads $A^{ij}(\omega, \nabla u_k)\,\partial_{ij} u_k = F(\omega, u_k, \nabla u_k)$. Freezing $a_k^{ij}(\omega) := A^{ij}(\omega, \nabla u_k(\omega)) \in C^{0,\beta_1}(\overline{\mathcal{D}_k})$ and $F_k(\omega) := F(\omega, u_k(\omega), \nabla u_k(\omega)) \in C^{0,\beta_1}(\overline{\mathcal{D}_k})$, linear Dirichlet existence~\cite[Thm.~6.14]{GilbargTrudinger2001} gives a unique solution $U_k \in C^{2,\beta_1}(\overline{\mathcal{D}_k})$ of $a_k^{ij}\partial_{ij} U_k = F_k$ with $U_k|_{\Gamma_k} = u_k|_{\Gamma_k} \in C^{2,\gamma}(\Gamma_k)$. Since $U_k - u_k \in C^2(\mathcal{D}_k) \cap C^0(\overline{\mathcal{D}_k})$ solves $a_k^{ij}\partial_{ij}(U_k - u_k) = 0$ with zero boundary values, the classical maximum principle identifies $u_k \equiv U_k \in C^{2,\beta_1}(\overline{\mathcal{D}_k})$, and the global Schauder estimate~\cite[Thm.~6.6]{GilbargTrudinger2001} gives $\|u_k\|_{C^{2,\beta_1}(\overline{\mathcal{D}_k})} \le C_6'$. In particular, $\nabla u_k$ is uniformly Lipschitz, hence uniformly in $C^{0,\gamma}(\overline{\mathcal{D}_k})$; repeating the identical frozen-coefficient Theorem~6.14 + maximum principle + Theorem~6.6 step at exponent $\gamma$ yields $\|u_k\|_{C^{2,\gamma}(\overline{\mathcal{D}_k})} \le C_6$ uniformly in $k$.
+In a fixed smooth stereographic chart, $\mathcal{D}_k$ is a $C^{2,\gamma}$ planar domain converging to $\mathcal{D}_0$ in $C^{2,\gamma}$, and~\eqref{eq:radial-pde} reads $A^{ij}(\omega, \nabla u_k)\,\partial_{ij} u_k = F(\omega, u_k, \nabla u_k)$. Freezing $a_k^{ij}(\omega) := A^{ij}(\omega, \nabla u_k(\omega)) \in C^{0,\beta_1}(\overline{\mathcal{D}_k})$ and $F_k(\omega) := F(\omega, u_k(\omega), \nabla u_k(\omega)) \in C^{0,\beta_1}(\overline{\mathcal{D}_k})$, linear Dirichlet existence~\cite[Thm.~6.14]{GilbargTrudinger2001} gives a unique solution $U_k \in C^{2,\beta_1}(\overline{\mathcal{D}_k})$ of $a_k^{ij}\partial_{ij} U_k = F_k$ with $U_k|_{\Gamma_k} = u_k|_{\Gamma_k} \in C^{2,\gamma}(\Gamma_k)$. Since $U_k - u_k \in C^2(\mathcal{D}_k) \cap C^0(\overline{\mathcal{D}_k})$ solves $a_k^{ij}\partial_{ij}(U_k - u_k) = 0$ with zero boundary values, the classical maximum principle identifies $u_k \equiv U_k \in C^{2,\beta_1}(\overline{\mathcal{D}_k})$, and the global Schauder estimate~\cite[Thm.~6.6]{GilbargTrudinger2001} gives $\|u_k\|_{C^{2,\beta_1}(\overline{\mathcal{D}_k})} \le C_6'$. In particular, $\nabla u_k$ is uniformly Lipschitz, hence uniformly in $C^{0,\gamma}(\overline{\mathcal{D}_k})$; repeating the identical frozen-coefficient Theorem~6.14 + maximum principle + Theorem~6.6 step of~\cite{GilbargTrudinger2001} at exponent $\gamma$ yields $\|u_k\|_{C^{2,\gamma}(\overline{\mathcal{D}_k})} \le C_6$ uniformly in $k$.
 
 Pulling back via uniform $C^{2,\gamma}$ diffeomorphisms $\Phi_k : \overline{\mathcal{D}_0} \to \overline{\mathcal{D}_k}$ ($\Phi_k \to \id$ in $C^{2,\gamma}$), Arzel\`a--Ascoli and interior uniqueness $v_k \to \sqrt{1 - |x|^2}$ (Lemma~\ref{lem:barrier}) force $u_k \circ \Phi_k \to u_0$ in $C^{2,\gamma'}(\overline{\mathcal{D}_0})$ for every $\gamma' \in (0, \gamma)$. Hence $\langle P, N_k(P) \rangle \to 1 > \frac{1}{2}$ uniformly on $\overline{\Sigma_k}$, so for all large $k$ unshifted radial projection from $(0,0,0)$ yields~\eqref{eq:normal-graph} with $\|\psi_k\|_{C^{2,\gamma'}(\overline{\Stwop})} \to 0$. Finally, writing $L\psi_k = A(\psi_k, \nabla\psi_k) : \nabla^2\psi_k + B(\psi_k, \nabla\psi_k)$ on the fixed hemisphere $\overline{\Stwop}$ (with $L, A, B$ as in Lemma~\ref{lem:jacobi} and Appendix~\ref{app:w24}) and applying the global Schauder estimate with a sup-norm term~\cite[Thm.~6.6]{GilbargTrudinger2001} (where $\|\psi_k\|_{C^0} \to 0$ absorbs the 1D kernel $\operatorname{span}\{\cos\phi\}$), note that $\|\psi_k\|_{C^{2,\gamma'}} \to 0$ already implies $\|\psi_k\|_{C^{1,\gamma}} \to 0$, so $\|A(\psi_k, \nabla\psi_k)\|_{C^{0,\gamma}} = o(1)$ and $\|B(\psi_k, \nabla\psi_k)\|_{C^{0,\gamma}} = o(1)$. Combining this with $\|r_k - 1\|_{C^{2,\gamma}(\Sone)} \to 0$ and absorbing $o(1)\|\psi_k\|_{C^{2,\gamma}}$ into the left-hand side yields the endpoint convergence $\|\psi_k\|_{C^{2,\gamma}(\overline{\Stwop})} \to 0$.
 
@@ -1191,7 +1190,7 @@ Choosing $\delta_0$ sufficiently small absorbs all $C\delta_0\|w\|_{W^{2,4}}$ te
 \subsection*{B.2 Verification of Remark~\ref{rem:aux-counterexamples}}
 
 \begin{enumerate}
-\item \emph{Compactly supported $C^\infty$ bumps:} Let $\varphi \in C_c^\infty(-1, 1)$ satisfy $0 \le \varphi \le 1$ and $\varphi(0) = 1$, and set $r_\alpha(\theta) := 1 - \alpha^4 - \alpha^{5/2}\varphi(\theta/\alpha)$. Then $\|r_\alpha - 1\|_{C^{2,1/4}(\Sone)} = O(\alpha^{1/4}) \to 0$, $\kappa_\alpha = 1 + O(\alpha^{1/2}) > 0$, $\diam \le 2 - 2\alpha^4 < 2$, $|\Omega_\alpha| < \pi$, and $L(\Omega_\alpha) < 2\pi$. Moreover, $\|\mathcal{E}(\tilde h_\alpha)\|_{L^\infty} = O(\alpha^{5/2})$, $\|\nabla\mathcal{E}(\tilde h_\alpha)\|_{L^\infty} = O(\alpha^{3/2})$, and $\|\nabla^2\mathcal{E}(\tilde h_\alpha)\|_{L^4(\Stwop)} = O(\alpha)$ (by the elliptic trace bound $W^{7/4,4}(\Sone) \to W^{2,4}(\Stwop)$ since $\|h_\alpha\|_{W^{7/4,4}(\Sone)} = O(\alpha)$). Lemma~\ref{lem:jacobi}(3) and~\eqref{eq:flux-id} yield $\|w_\alpha\|_{C^{1,1/2}} = O(\alpha^{11/4}) \ll |c_\alpha| = O(\alpha^{7/4}) \ll \alpha^{3/2}$, while the singular-integral representation of the Dirichlet-to-Neumann operator produces the strictly negative overhang
+\item \emph{Compactly supported $C^\infty$ bumps:} Let $\varphi \in C_c^\infty(-1, 1)$ satisfy $0 \le \varphi \le 1$ and $\varphi(0) = 1$, and set $r_\alpha(\theta) := 1 - \alpha^4 - \alpha^{5/2}\varphi(\theta/\alpha)$. Then $\|r_\alpha - 1\|_{C^{2,1/4}(\Sone)} = O(\alpha^{1/4}) \to 0$, $\kappa_\alpha = 1 + O(\alpha^{1/2}) > 0$, $\diam \le 2 - 2\alpha^4 < 2$, $|\Omega_\alpha| < \pi$, and $L(\Omega_\alpha) < 2\pi$. Moreover, $\|\mathcal{E}(\tilde h_\alpha)\|_{L^\infty} = O(\alpha^{5/2})$, $\|\nabla\mathcal{E}(\tilde h_\alpha)\|_{L^\infty} = O(\alpha^{3/2})$, and $\|\nabla^2\mathcal{E}(\tilde h_\alpha)\|_{L^4(\Stwop)} = O(\alpha)$ (by the elliptic trace bound $W^{7/4,4}(\Sone) \to W^{2,4}(\Stwop)$ since $\|\tilde h_\alpha\|_{W^{7/4,4}(\Sone)} = O(\alpha)$). Lemma~\ref{lem:jacobi}(3) and~\eqref{eq:flux-id} yield $\|w_\alpha\|_{C^{1,1/2}} = O(\alpha^{11/4}) \ll |c_\alpha| = O(\alpha^{7/4}) \ll \alpha^{3/2}$, while the singular-integral representation of the Dirichlet-to-Neumann operator produces the strictly negative overhang
 \[
 (\mathcal{D}_L\tilde h_\alpha)(0) = -\frac{\alpha^{3/2}}{\pi}\,\mathrm{P.V.}\int_{-\infty}^\infty \frac{\varphi(0) - \varphi(s)}{s^2}\,ds + O(\alpha^{5/2}) < 0,
 \]
